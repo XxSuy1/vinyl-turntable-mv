@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+
+# Blender working files & render outputs
+*.blend
+*.blend1
+*.blend2
+frames/
+probe/
+lookdev_out/
+lookdev_qa/
+renders/
+*.exr
+
+# Media & copyrighted source audio
+*.wav
+*.flac
+*.mp3
+*.ncm
+*.mp4
+*.mov
+*.mkv
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

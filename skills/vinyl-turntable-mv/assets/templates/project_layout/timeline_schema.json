@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Vinyl Turntable MV Timeline Contract",
+  "description": "Single source of truth tying audio timestamps, frame numbers, outer-ring sectors, lighting arcs, and seamless loop closure.",
+  "fps": 30,
+  "frame_formula": "frame = round(seconds * fps) + 1",
+  "resolution": "1920x1080",
+  "bpm": 79.0,
+  "segment": {
+    "start_sec": 37.0,
+    "end_sec": 105.0,
+    "frame_start": 1111,
+    "frame_end": 3150,
+    "lead_in_ritual": {
+      "idle_end_frame": 1124,
+      "arm_lift_frame": 1136,
+      "arm_over_groove_frame": 1178,
+      "stylus_drop_frame": 1194,
+      "first_lyric_frame": 1201
+    },
+    "loop_closure": {
+      "retract_start_frame": 2989,
+      "empty_vinyl_frame": 3109,
+      "vu_zero_frame": 3109,
+      "arm_lift_frame": 3120,
+      "arm_rest_frame": 3146,
+      "exact_match_frames": [1111, 3150]
+    }
+  },
+  "color_budget": {
+    "environment_base_pct": 70,
+    "primary_warm_light_pct": 25,
+    "single_accent_pct": 5
+  },
+  "camera_moves": [
+    {
+      "name": "base_hero",
+      "frame": 1111,
+      "target": [-0.149, 0.053, 0.159],
+      "az_deg": 29.0,
+      "el_deg": 22.0,
+      "dist": 6.7,
+      "lens_mm_static": 42.0
+    },
+    {
+      "name": "climax_push_1",
+      "frame_in": 1880,
+      "frame_hold": 1930,
+      "frame_out": 2130,
+      "target": [-0.11, 0.04, 0.20],
+      "az_deg": 30.2,
+      "el_deg": 20.5,
+      "dist": 6.05
+    }
+  ],
+  "acts": [
+    {
+      "id": "act_0_prologue",
+      "frames": [1111, 1200],
+      "mood": "moonlight_idle",
+      "outer_sector": null,
+      "key_events": ["empty_vinyl", "tonearm_drop_ritual", "opening_hook"]
+    },
+    {
+      "id": "act_1_world_emergence",
+      "frames": [1201, 1882],
+      "mood": "moon_to_warm_lanterns",
+      "outer_sector_range": [0, 4],
+      "key_events": ["waterfront_emerge", "layered_city_pop", "drum_hits", "lantern_lighting"]
+    },
+    {
+      "id": "act_2_climax_and_rift",
+      "frames": [1883, 2618],
+      "mood": "gold_peak_to_ember",
+      "outer_sector_range": [5, 7],
+      "key_events": ["bridge_lock_peak", "focal_flash_split", "ember_ring", "standoff"]
+    },
+    {
+      "id": "act_3_reunion_and_loop",
+      "frames": [2619, 3150],
+      "mood": "peak_reunion_to_moonlight_idle",
+      "outer_sector_range": [5, 0],
+      "key_events": ["bridge_reunion", "outer_ring_flashback", "three_wave_retract", "tonearm_return"]
+    }
+  ]
+}
