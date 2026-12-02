@@ -12,7 +12,15 @@
 
 ![v2.0 大戏院旗舰版纯程序化 4 机位展示：大戏院拱顶唱机主视、海棠折门与三角钢琴、水晶吊灯双人舞丝带、54° 高空摇臂舞池](assets/showcase/cinema_edition_2x2.jpg)
 
-> *上图（**v2.0 大戏院版**）：直接由仓库内置 `cinema_stage_jazz.py` 100% 纯程序化 Cycles AgX 渲染直出（大戏院拱顶唱机闭环锚点 → 推开海棠玻璃折门与三角钢琴 → 垂降双层水晶吊灯双人舞与玫瑰金丝带 → 54° 高空摇臂万花舞池）——零外部贴图、零外部字体、零真人肖像。*
+> *上图（**v2.0 8 机位导演剪辑版**）：直接由仓库内置 `cinema_stage_jazz.py` 100% 纯程序化 Cycles AgX 渲染直出（大戏院拱顶唱机闭环锚点 → 推开海棠玻璃折门与三角钢琴 → 垂降双层水晶吊灯双人舞与玫瑰金丝带 → 54° 高空摇臂万花舞池）——零外部贴图、零外部字体、零真人肖像。*
+
+![4 款 80 年代港风异形唱机纯程序化棚拍：转角老唐楼、复古大戏院、维港天星小轮、港风不对称霓虹叠机](assets/showcase/turntables_4styles_2x2.jpg)
+
+> *上图（**4 款纯程序化异形唱机预设**）：直接由 `retro_turntables_4styles.py` 渲染直出——转角圆弧老唐楼（骑楼+天台水箱+鱼骨天线）、80 年代大戏院、维港天星小轮船体、港风不对称霓虹叠机（100% 零外部贴图与零肖像）。*
+
+![4 套 16:9 电影大世界与盘心微缩舞台：花样年华雨巷包厢、银盐暗房瞳孔光城、维港夜渡烟火露台、午夜红丝绒爵士舞厅](assets/showcase/worlds_4scenes_2x2.jpg)
+
+> *上图（**4 套 16:9 完整外景世界与微缩舞台**）：直接由 `cinema_worlds_4scenes.py` 渲染直出——花样年华雨巷红门、银盐胶片暗房瞳孔光环、维港夜渡天星烟火露台、午夜红丝绒爵士水晶舞厅。*
 
 ![纯程序化棚拍效果：夜景主视、VU 与面板微距、中性光几何微槽质检、10 球 AgX 材质校准阵](assets/showcase/hero_showcase_2x2.jpg)
 
@@ -69,6 +77,13 @@ blender -b --python skills/vinyl-turntable-mv/assets/templates/cinema_kit/cinema
   --frames 600 --fps 30 \
   --energy ./step0/energy_30fps.json --beats ./step0/beats.json \
   --render-showcase ./cinema_showcase_2x2.jpg --samples 48
+
+# 2b. 或者一键生成任意 1 款港风异形唱机（tonglau/cinema/ferry/boombox）或 4 套大世界场景（rainy_alley/darkroom/harbour/jazz）
+blender -b --python skills/vinyl-turntable-mv/assets/templates/cinema_kit/retro_turntables_4styles.py -- \
+  --style tonglau --out ./tonglau_turntable.blend --render-preview ./tonglau.png
+
+blender -b --python skills/vinyl-turntable-mv/assets/templates/cinema_kit/cinema_worlds_4scenes.py -- \
+  --world harbour --out ./world_harbour.blend --render-preview ./harbour.png
 
 # 3. 串行锁微批次云端 GPU 农场渲染（<=120 帧微批、后台重叠下载 0s 空等、自动停卡核验零计费）
 python skills/vinyl-turntable-mv/scripts/cloud_microbatch_farm.py \
@@ -172,10 +187,12 @@ vinyl-turntable-mv/
 │       │   ├── anim_helpers.py
 │       │   ├── lookdev_studio.py
 │       │   └── starter_scene.py
-│       ├── cinema_kit/              # 旗舰 v2 8 机位大戏院唱机与三幕舞台套件
+│       ├── cinema_kit/              # 旗舰 v2 4 款异形唱机 + 4 套世界场景 + 8 机位舞台套件
 │       │   ├── __init__.py
 │       │   ├── cinema_audio_driver.py
 │       │   ├── cinema_turntable.py
+│       │   ├── retro_turntables_4styles.py
+│       │   ├── cinema_worlds_4scenes.py
 │       │   └── cinema_stage_jazz.py
 │       └── project_layout/
 │           └── timeline_schema.json

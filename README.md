@@ -12,7 +12,15 @@ Give your coding agent a song (`.wav`), lyrics, and a visual theme; it brings th
 
 ![Cinema Edition v2.0 Procedural 4-Camera Showcase — Grand Cinema Turntable, Unfolding Begonia Doors & Grand Piano, Descending Crystal Chandelier Waltz & Elevated Ballroom Kaleidoscope](assets/showcase/cinema_edition_2x2.jpg)
 
-> *Above (**v2.0 Cinema Edition**): 100% procedural Cycles AgX renders generated directly by the bundled `cinema_stage_jazz.py` (grand cinema marquee turntable loop anchor → unfolding begonia bi-fold doors & grand piano → descending crystal chandelier waltz & rose-gold tango ribbons → elevated 54° ballroom crane) — zero external textures, fonts, or portraits required.*
+> *Above (**v2.0 8-Camera Director's Cut**): 100% procedural Cycles AgX renders generated directly by `cinema_stage_jazz.py` (grand cinema marquee turntable loop anchor → unfolding begonia bi-fold doors & grand piano → descending crystal chandelier waltz & rose-gold tango ribbons → elevated 54° ballroom crane) — zero external textures, fonts, or portraits required.*
+
+![4 Sculptural Retro Turntable Archetypes — Corner Old Tong Lau, Grand Cinema Marquee, Harbour Star Ferry & Asymmetric Neon Boombox](assets/showcase/turntables_4styles_2x2.jpg)
+
+> *Above (**4 Procedural Turntable Archetypes**): Generated directly by `retro_turntables_4styles.py` — Corner Curved Tong Lau tenement, Grand Cinema marquee arch, Victoria Harbour Star Ferry hull, and Asymmetric Neon Boombox stack (100% procedural, zero portraits).*
+
+![4 Complete 16:9 Exterior Worlds & Miniature Vinyl Stages — Rainy Alley VIP Box, Silver-Halide Darkroom, Harbour Fireworks Veranda & Midnight Velvet Jazz Salon](assets/showcase/worlds_4scenes_2x2.jpg)
+
+> *Above (**4 Procedural Exterior Worlds & Stages**): Generated directly by `cinema_worlds_4scenes.py` — Rainy Alley 1992 neon portal, Silver-Halide Darkroom iris aperture, Harbour Fireworks veranda, and Midnight Velvet Jazz chandelier ballroom.*
 
 ![Procedural Lookdev Showcase — Night Hero, Macro VU & Controls, Neutral Geometry QA & 10-Material AgX Calibration Board](assets/showcase/hero_showcase_2x2.jpg)
 
@@ -69,6 +77,13 @@ blender -b --python skills/vinyl-turntable-mv/assets/templates/cinema_kit/cinema
   --frames 600 --fps 30 \
   --energy ./step0/energy_30fps.json --beats ./step0/beats.json \
   --render-showcase ./cinema_showcase_2x2.jpg --samples 48
+
+# 2b. Or generate any of the 4 sculptural retro turntable archetypes / 4 full 16:9 exterior worlds
+blender -b --python skills/vinyl-turntable-mv/assets/templates/cinema_kit/retro_turntables_4styles.py -- \
+  --style tonglau --out ./tonglau_turntable.blend --render-preview ./tonglau.png
+
+blender -b --python skills/vinyl-turntable-mv/assets/templates/cinema_kit/cinema_worlds_4scenes.py -- \
+  --world harbour --out ./world_harbour.blend --render-preview ./harbour.png
 
 # 3. Render across serialized micro-batch cloud GPUs (<= 120f batches, 0s idle, zero-billing teardown)
 python skills/vinyl-turntable-mv/scripts/cloud_microbatch_farm.py \
@@ -178,10 +193,12 @@ vinyl-turntable-mv/
 │           │   ├── anim_helpers.py
 │           │   ├── lookdev_studio.py
 │           │   └── starter_scene.py
-│           ├── cinema_kit/                  # Cinema v2 8-camera retro marquee & 3-act stage kit
+│           ├── cinema_kit/                  # Cinema v2 4-style turntables, 4 worlds & 8-cam stage kit
 │           │   ├── __init__.py
 │           │   ├── cinema_audio_driver.py
 │           │   ├── cinema_turntable.py
+│           │   ├── retro_turntables_4styles.py
+│           │   ├── cinema_worlds_4scenes.py
 │           │   └── cinema_stage_jazz.py
 │           └── project_layout/
 │               └── timeline_schema.json
