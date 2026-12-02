@@ -6,13 +6,17 @@
 
 **English** | [简体中文](README.zh-CN.md)
 
-An open-source [Agent Skill](https://agentskills.io) and procedural Blender Python toolkit for building **seamless-loop miniature vinyl turntable music videos** — distilled from a shipped 68-second, 2,040-frame Cycles OptiX production (*Bridge of Fate* / 《缘分一道桥》).
+An open-source [Agent Skill](https://agentskills.io) and procedural Blender Python toolkit for building **seamless-loop miniature vinyl turntable music videos** — now upgraded to **v2.0 (Cinema Multi-Cam Edition)** combining two shipped Cycles OptiX productions: the classic walnut-and-brass turntable (68 s / 2,040 frames) and the **8-camera 1980s retro grand cinema marquee series** (100 s / 3,000 frames @ true 2K30, 3-act transforming stages & 3-band beat-reactive lighting).
 
-Give your coding agent a song (`.wav`), lyrics, and a visual theme; it brings the complete engineering playbook, zero-dependency procedural turntable hardware, real WAV-driven 16-bar VU meter ballistics, dual-light Lookdev QA studio, Blender 5.x Layered Action animation helpers, cross-platform cloud `.blend` packer, and deterministic FFmpeg BT.709 delivery scripts.
+Give your coding agent a song (`.wav`), lyrics, and a visual theme; it brings the complete engineering playbook, zero-dependency procedural turntable & grand cinema hardware, 8-camera `timeline_markers` zero-smear cinematography, native C++ `AVERAGE` 3D-noise field dissolves, 3-band beat-reactive lighting, real WAV-driven 16-bar VU meter ballistics, dual-light Lookdev QA studio, serialized micro-batch cloud GPU farm orchestration, synced-subtitle FFmpeg BT.709 mastering, and `4:3` / `3:4` social cover tooling.
+
+![Cinema Edition v2.0 Procedural 4-Camera Showcase — Grand Cinema Turntable, Unfolding Begonia Doors & Grand Piano, Descending Crystal Chandelier Waltz & Elevated Ballroom Kaleidoscope](assets/showcase/cinema_edition_2x2.jpg)
+
+> *Above (**v2.0 Cinema Edition**): 100% procedural Cycles AgX renders generated directly by the bundled `cinema_stage_jazz.py` (grand cinema marquee turntable loop anchor → unfolding begonia bi-fold doors & grand piano → descending crystal chandelier waltz & rose-gold tango ribbons → elevated 54° ballroom crane) — zero external textures, fonts, or portraits required.*
 
 ![Procedural Lookdev Showcase — Night Hero, Macro VU & Controls, Neutral Geometry QA & 10-Material AgX Calibration Board](assets/showcase/hero_showcase_2x2.jpg)
 
-> *Above: 100% procedural Cycles AgX renders generated directly by the bundled `lookdev_studio.py` (night moonlight hero → macro VU & fascia close-up → neutral geometry & vinyl micro-groove audit → 10-material PBR calibration board) — zero external textures, fonts, or third-party assets required.*
+> *Above (**v1 Classic Edition**): 100% procedural Cycles AgX renders generated directly by `lookdev_studio.py` (night moonlight hero → macro VU & fascia close-up → neutral geometry & vinyl micro-groove audit → 10-material PBR calibration board).*
 
 ---
 
@@ -49,6 +53,43 @@ blender -b --python skills/vinyl-turntable-mv/assets/templates/turntable_kit/sta
 ![Out-of-the-Box Procedural Starter Scene Render](assets/showcase/starter_kit_preview.jpg)
 
 > *Above: Rendered directly from `starter_scene.py` using 100% procedural Cycles shaders — zero external textures, fonts, or models required.*
+
+### Cinema Edition v2.0 Quickstart (8 Cameras, 3 Acts & Beat-Reactive Lighting)
+
+Generate a complete 8-camera, 3-act transforming retro cinema jazz turntable `.blend` (marquee arch, 35mm dual-reel projector, anti-washout backlit signbox, unfolding begonia doors & grand piano, descending crystal chandelier waltz, native 3D-noise dissolves, and 3-band beat-reactive lighting) with zero external textures:
+
+```bash
+# 1. Optional: extract 30 fps 3-band energy (low/mid/high + vocal + onset) & beats from WAV
+python skills/vinyl-turntable-mv/scripts/extract_3band_energy.py song.wav --out-dir ./step0 --fps 30
+
+# 2. Build 8-camera Cinema Edition .blend + optional 2x2 Cycles AgX showcase grid
+blender -b --python skills/vinyl-turntable-mv/assets/templates/cinema_kit/cinema_stage_jazz.py -- \
+  --out ./cinema_jazz_8cam.blend \
+  --title "MIDNIGHT JAZZ" --watermark "STUDIO" \
+  --frames 600 --fps 30 \
+  --energy ./step0/energy_30fps.json --beats ./step0/beats.json \
+  --render-showcase ./cinema_showcase_2x2.jpg --samples 48
+
+# 3. Render across serialized micro-batch cloud GPUs (<= 120f batches, 0s idle, zero-billing teardown)
+python skills/vinyl-turntable-mv/scripts/cloud_microbatch_farm.py \
+  --blend ./05_cloud.blend --out-dir ./frames_2k \
+  --start 1 --end 3000 --res 2560x1440 --samples 64 --gpu G4 --workers 2 --batch-size 120
+
+# 4. Assemble Clean / Master / Share BT.709 MP4 trio with synced ASS subtitles, cosine ND scrim & 12f QC sheet
+python skills/vinyl-turntable-mv/scripts/master_with_subtitles.py \
+  --frames ./frames_2k --start 1 --end 3000 --fps 30 \
+  --audio ./song_master.wav --srt ./lyrics_synced.srt --sub-offset -1.14 \
+  --slug midnight_jazz_2K30 --out-dir ./deliverables
+
+# 5. Generate lossless 4:3 horizontal (1920x1440) & 3:4 vertical (1242x1656) social covers
+python skills/vinyl-turntable-mv/scripts/make_social_covers.py \
+  --hero ./frames_2k/f2220.png \
+  --strip ./frames_2k/f0870.png ./frames_2k/f1560.png ./frames_2k/f2640.png \
+  --strip-labels "ACT I" "ACT II" "ACT III" \
+  --artist "ARTIST" --song-line1 "MIDNIGHT" --song-line2 "MELODY" \
+  --tagline "3D MINIATURE TURNTABLE MV" --badge "8-CAM CUT" \
+  --out-dir ./deliverables/covers --include-9x16
+```
 
 ### Analyze Audio & Bake VU Meter Standalone
 
@@ -93,7 +134,9 @@ python skills/vinyl-turntable-mv/scripts/mux_master_mp4.py \
 - **Exact Gimbal Stylus IK**: Decoupled Z-yaw and Y-pitch Empty pivots solve `p_tip_local = R_y(-pitch_play) @ (arm_l, 0, dz)` so the sapphire stylus lands cleanly at `(head_r, head_deg, z = 0.004)` with zero gimbal twist.
 - **Physical Anisotropic Micro-Groove Vinyl Shader**: Radial `ShaderNodeTangent` dual-fan speculars, 1D radial noise acoustic track bands, smooth inter-track silent gaps, and high-frequency concentric micro-groove bump — 100% procedural.
 - **Zero-Dependency Dual-Band WAV VU Ballistics**: Pure Python `wave + struct + math` (runs natively inside Blender's embedded Python!) combining 180 Hz two-pole low-pass kick punch, soft-knee analog compression, p08/p82 auto-calibration, fast-attack/slow-release ballistics, 4-frame peak-hold decay, and fast `foreach_set` Blender 5.x Layered Action baking.
-- **Blender 5.x Production Safeguards**: Layered Actions (`layers -> strips -> channelbags -> fcurves`), `scene.render.use_persistent_data = True`, Linux-safe `OPENIMAGEDENOISE` GPU denoising, and FFmpeg 9+ `-fps_mode passthrough`.
+- **8-Camera Zero-Smear Cinema Rig & 3D-Noise Dissolves (v2.0)**: Switches 8 independent cameras cleanly via `scene.timeline_markers` (eliminating Cycles Motion Blur cut-smear), transitions between 3 transforming acts with a native C++ `AVERAGE`-driven 3D spherical + Perlin noise dissolve (works without `--enable-autoexec`), and pulses marquee bulbs, neon tubes, rim lights, and chandelier prisms across 3 audio bands while holding front signbox fill constant.
+- **Anti-Washout Backlit Signbox & Serialized Cloud Micro-Batch Farm (v2.0)**: Calibrated near-black diffuse + `Gamma 1.60` emissive signbox + `Fresnel * 0.08` glass stays razor-sharp under `AgX` + `Fog Glow`; `cloud_microbatch_farm.py` serializes session locks, overlaps `<= 120`-frame downloads for `0 s` GPU idle, auto-requeues transient drops, and enforces `Active assignments: 0` zero-billing verification.
+- **Blender 5.x Production Safeguards**: Layered Actions (`layers -> strips -> channelbags -> fcurves`), Blender 5.3 `CompositorNodeGlare` socket compatibility, `scene.render.use_persistent_data = True`, Linux-safe `OPENIMAGEDENOISE` GPU denoising, and FFmpeg 9+ `-fps_mode passthrough`.
 
 ---
 
@@ -105,7 +148,7 @@ vinyl-turntable-mv/
 ├── README.zh-CN.md
 ├── LICENSE
 ├── assets/
-│   └── showcase/                            # Production reference frames & procedural starter preview
+│   └── showcase/                            # 100% procedural Cycles AgX showcase renders (v1 & v2)
 ├── skills/
 │   └── vinyl-turntable-mv/
 │       ├── SKILL.md                         # Concise Agent Skill entry point & 7-step SOP
@@ -113,27 +156,37 @@ vinyl-turntable-mv/
 │       │   ├── coordinate-and-hardware-spec.md
 │       │   ├── stage-and-animation-playbook.md
 │       │   ├── lookdev-and-materials.md
-│       │   └── render-and-delivery-pipeline.md
+│       │   ├── render-and-delivery-pipeline.md
+│       │   └── cinema-multicam-and-cloud-farm.md
 │       ├── scripts/                         # Standalone CLI tooling
 │       │   ├── analyze_beats.py
+│       │   ├── extract_3band_energy.py
 │       │   ├── align_char_onsets.py
 │       │   ├── vu_meter_baker.py
 │       │   ├── pack_for_cloud.py
 │       │   ├── render_batch_optix.py
+│       │   ├── cloud_microbatch_farm.py
 │       │   ├── mux_master_mp4.py
+│       │   ├── master_with_subtitles.py
+│       │   ├── make_social_covers.py
 │       │   └── colab_render.sh
 │       └── assets/templates/
-│           ├── turntable_kit/               # Reusable procedural Blender hardware & animation kit
+│           ├── turntable_kit/               # Classic v1 procedural hardware & Lookdev studio kit
 │           │   ├── __init__.py
 │           │   ├── primitives.py
 │           │   ├── turntable_hardware.py
 │           │   ├── anim_helpers.py
 │           │   ├── lookdev_studio.py
 │           │   └── starter_scene.py
+│           ├── cinema_kit/                  # Cinema v2 8-camera retro marquee & 3-act stage kit
+│           │   ├── __init__.py
+│           │   ├── cinema_audio_driver.py
+│           │   ├── cinema_turntable.py
+│           │   └── cinema_stage_jazz.py
 │           └── project_layout/
 │               └── timeline_schema.json
 └── tests/
-    └── test_skill_kit.py                    # Unit tests + AST check + hardcoded-path audit
+    └── test_skill_kit.py                    # Unit tests + AST check + link & privacy audit
 ```
 
 ---

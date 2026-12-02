@@ -2,16 +2,18 @@
 name: vinyl-turntable-mv
 description: >-
   End-to-end procedural Blender 5.x (4.x compatible) pipeline for building
-  seamless-loop miniature vinyl turntable music videos: audio beat/downbeat and
-  per-character vocal onset extraction, parametric hardware turntable modeling
-  (plinth, recessed well, anisotropic micro-groove vinyl, gimbal tonearm with
-  exact stylus IK, 16-bar WAV-driven VU meter), decoupled miniature stage &
-  character choreography, dual-light Lookdev Studio QA, cross-platform cloud
-  .blend packing, resumable Cycles OptiX/OIDN rendering, and BT.709 FFmpeg
-  master muxing. Use when the user asks to create a 3D vinyl record player or
-  turntable diorama, turn a song/WAV into a Blender miniature turntable MV,
-  build a procedural gramophone/record player with a real audio VU meter, or
-  package and batch-render Blender Cycles music animations.
+  seamless-loop miniature vinyl turntable music videos: audio beat/downbeat,
+  3-band energy and per-character vocal onset extraction, parametric hardware
+  turntable & 1980s retro grand cinema marquee modeling (plinth, recessed well,
+  anisotropic micro-groove vinyl, gimbal tonearm with exact stylus IK, 16-bar
+  WAV-driven VU meter, anti-washout backlit signbox), 8-camera multi-act
+  transforming stages with native C++ 3D-noise dissolves and 3-band beat-reactive
+  lighting, dual-light Lookdev Studio QA, cross-platform cloud .blend packing,
+  serialized micro-batch cloud GPU render farming, synced-subtitle BT.709
+  FFmpeg mastering, and 4:3/3:4 social cover generation. Use when the user asks
+  to create a 3D vinyl record player or turntable diorama, turn a song/WAV into
+  a Blender miniature turntable MV, build multi-camera beat-reactive music
+  stages, or package, cloud-render, and master Blender Cycles music animations.
 ---
 
 # Vinyl Turntable MV (`vinyl-turntable-mv`)
@@ -33,24 +35,32 @@ Load only the reference file required for your current stage:
 | Decoupled stage/hero animation, Blender 5.x Layered Actions, 3s tonearm drop ritual, VU ballistics, pixel-exact loop closure | [Stage & Animation Playbook](references/stage-and-animation-playbook.md) |
 | Cycles AgX calibration, 70/25/5 color discipline, AO + Pointiness + Bevel PBR craft, Lookdev Studio dual-light QA | [Lookdev & Materials Guide](references/lookdev-and-materials.md) |
 | Non-destructive `.blend` milestones, Linux cloud packing, 3-frame probe, OptiX + OIDN GPU batching, FFmpeg BT.709 verification | [Render & Delivery Pipeline](references/render-and-delivery-pipeline.md) |
+| **Cinema Edition v2**: 8-camera `timeline_markers` zero-smear cuts, 3-band beat-reactive lighting, anti-washout signbox, 3D-noise dissolve, serialized Colab micro-batch farm & 4:3/3:4 social covers | [Cinema Multi-Cam & Cloud Farm](references/cinema-multicam-and-cloud-farm.md) |
 
 ### Bundled Runnable Tooling
 
 - **Audio & Timing CLI (`scripts/`)**:
   - [analyze_beats.py](scripts/analyze_beats.py) — NumPy/SciPy beat, BPM, 4-beat downbeat bar phase, and per-bar dB loudness extractor (`beats.json`).
+  - [extract_3band_energy.py](scripts/extract_3band_energy.py) — 30 fps 3-band (`rms`, `bass`, `mid`, `vocal`, `high`, `onset_flux`) audio energy + beat extractor (`energy_30fps.json`, `beats.json`) with pure-stdlib fallback for beat-reactive lighting.
   - [align_char_onsets.py](scripts/align_char_onsets.py) — Stereo mid-side vocal isolation + spectral flux + DP character/word onset aligner (`char_onsets.json` + audible click-track check WAV).
   - [vu_meter_baker.py](scripts/vu_meter_baker.py) — **Zero-dependency** (Python stdlib only) dual-band WAV RMS + soft-knee compressor + ballistic VU analyzer & Blender 5.x/4.x F-curve baker.
-- **Render & Delivery CLI (`scripts/`)**:
+- **Render, Cloud Farm & Delivery CLI (`scripts/`)**:
   - [pack_for_cloud.py](scripts/pack_for_cloud.py) — Packs textures/fonts, strips VSE sound strips, saves compressed `.blend` with audit JSON.
   - [render_batch_optix.py](scripts/render_batch_optix.py) — Resumable OptiX/CUDA/HIP/Metal/CPU batch renderer (`--probe` 3-frame mode, OIDN GPU, atomic writes, `--stop-file`).
+  - [cloud_microbatch_farm.py](scripts/cloud_microbatch_farm.py) — Serialized `<= 120`-frame micro-batch cloud GPU farm orchestrator with overlapped downloads (`0s` idle), auto-requeue, `<= 2` GPU safety cap, and mandatory zero-billing teardown verification.
   - [mux_master_mp4.py](scripts/mux_master_mp4.py) — FFmpeg BT.709 H.264 + AAC 320k audio-aligned muxer with automatic `ffprobe` frame/duration check.
+  - [master_with_subtitles.py](scripts/master_with_subtitles.py) — Full trio assembler (`clean_nosub` / `master` / `share`) with synced `.srt` -> `.ass` styling, smooth cosine ND scrim, loop `MAD/PSNR`, and 12-frame master verification contact sheet.
+  - [make_social_covers.py](scripts/make_social_covers.py) — Lossless `4:3` (`1920x1440` framed & full-bleed), `3:4` (`1242x1656` giant artist+song grid layout), and `9:16` (`1080x1920`) social cover generator.
   - [colab_render.sh](scripts/colab_render.sh) — Generic Linux cloud GPU wrapper (downloads Blender 5.3, renders via `render_batch_optix.py`, muxes MP4).
 - **Procedural Hardware & Starter Templates (`assets/templates/`)**:
   - [turntable_kit/primitives.py](assets/templates/turntable_kit/primitives.py) — Pure-procedural `bmesh` primitives and AgX AO/Pointiness/Bevel PBR builders (zero external textures required).
   - [turntable_kit/turntable_hardware.py](assets/templates/turntable_kit/turntable_hardware.py) — Parameterized plinth, recessed well, 16-bar VU bay, collision-free corner controls, stepped platter rim (72 strobe dots), anisotropic vinyl disc, optional 8-sector outer stage ring, and IK gimbal tonearm.
   - [turntable_kit/anim_helpers.py](assets/templates/turntable_kit/anim_helpers.py) — Blender 5.x Layered Action / 4.x compatible `vis_step`, `pop_overshoot`, `animate_tonearm_loop`, `animate_platter_spin`, orbit camera, and moonlight rig.
   - [turntable_kit/lookdev_studio.py](assets/templates/turntable_kit/lookdev_studio.py) — Headless cyclorama QA studio (material calibration ball board + Night/Neutral turntable shots).
-  - [turntable_kit/starter_scene.py](assets/templates/turntable_kit/starter_scene.py) — One-command starter `.blend` generator with animated tonearm drop, spinning vinyl, and real/demo VU bars.
+  - [turntable_kit/starter_scene.py](assets/templates/turntable_kit/starter_scene.py) — One-command Classic Edition starter `.blend` generator with animated tonearm drop, spinning vinyl, and real/demo VU bars.
+  - [cinema_kit/cinema_audio_driver.py](assets/templates/cinema_kit/cinema_audio_driver.py) — 3-band beat envelopes, zero-smear `scene.timeline_markers` camera cut binder, and native C++ `AVERAGE` 3D-noise field dissolve injector.
+  - [cinema_kit/cinema_turntable.py](assets/templates/cinema_kit/cinema_turntable.py) — Procedural 1980s retro grand cinema marquee arch turntable, 35mm dual-reel projector, anti-washout backlit signbox, and nocturnal harbor balcony backdrop.
+  - [cinema_kit/cinema_stage_jazz.py](assets/templates/cinema_kit/cinema_stage_jazz.py) — One-command **Cinema Edition v2** starter `.blend` + 2x2 showcase builder: 8 cameras, 3-act transforming miniature jazz ballroom (cabaret booths -> unfolding begonia doors & grand piano -> descending crystal chandelier & waltzing couple), and 3-band beat-reactive lighting.
   - [project_layout/timeline_schema.json](assets/templates/project_layout/timeline_schema.json) — Example single-source-of-truth timeline contract.
 
 ---
@@ -132,7 +142,9 @@ blender -b --python skills/vinyl-turntable-mv/assets/templates/turntable_kit/loo
 
 ## Blender 5.x Critical Gotchas
 
-- **Layered Actions API**: Never assume `action.fcurves` exists directly — traverse `action.layers -> strips -> channelbags -> fcurves` with fallback to `action.fcurves` (implemented in `anim_helpers.iter_fcurves` and `vu_meter_baker.py`).
+- **Layered Actions API**: Never assume `action.fcurves` exists directly — traverse `action.layers -> strips -> channelbags -> fcurves` with fallback to `action.fcurves` (implemented in `anim_helpers.iter_fcurves`, `cinema_audio_driver`, and `vu_meter_baker.py`).
+- **Blender 5.3 Compositor Glare**: `CompositorNodeGlare.glare_type` and `.quality` moved to input sockets (`inputs["Type"].default_value = "Fog Glow"`, `NodeGroupOutput`). Guard with `hasattr()` for 4.x/5.x portability.
+- **Offline Destructive Edits & Motion Blur Cuts**: Run object deletions offline via `blender -b` (avoid live MCP `objects.remove` crashes), and use separate camera objects bound via `scene.timeline_markers` so Cycles Motion Blur never smears cut frames.
 - **Persistent Data path**: Set `scene.render.use_persistent_data = True` (NOT `scene.cycles.use_persistent_data`).
 - **Linux headless denoiser**: Use `OPENIMAGEDENOISE` with `scene.cycles.denoising_use_gpu = True` on Linux containers to prevent missing `nvoptix.bin` failures.
 - **Transparent dissolve blackness**: If using layered `Transparent BSDF` dissolves or fire rings, set `scene.cycles.transparent_max_bounces >= 24`.

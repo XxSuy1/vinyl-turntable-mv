@@ -6,13 +6,17 @@
 
 [English](README.md) | **简体中文**
 
-一套面向 AI Agent 与创作者的开源 [Agent Skill](https://agentskills.io) 与 Blender 程序化建模工具库，专门用于制作**一镜到底、首尾像素级无缝闭环的 3D 微缩黑胶唱片机音乐动画（MV）**——浓缩自已完整交付的 68 秒、2,040 帧 Cycles OptiX 实战项目《缘分一道桥》黑胶微缩唱机 MV。
+一套面向 AI Agent 与创作者的开源 [Agent Skill](https://agentskills.io) 与 Blender 程序化建模工具库，专门用于制作**首尾像素级无缝闭环的 3D 微缩黑胶唱片机音乐短片（MV）**——现已升级至 **v2.0（大戏院多机位旗舰版）**，融合两套完整交付的 Cycles OptiX 实战管线：经典胡桃木黄铜黑胶唱机（68 秒 / 2,040 帧）与 **80 年代复古大戏院 8 机位多幕微缩舞台系列**（100 秒 / 3,000 帧真 2K30、三幕动态转场与三频段节拍律动灯光）。
 
-只需给 Agent 一首无损歌曲（`.wav`）、歌词与视觉主题，即可一键复用完整的 7 步工业化管线：音频节拍与逐字起音解析、严格防穿模的参数化程序化唱片机硬件、零第三方依赖的真实 WAV 16 段硬件 VU 电平表烘焙、双光棚拍 Lookdev 质检、Blender 5.x Layered Action 动画工具库、Linux 云端自动打包、断点续渲 Cycles OptiX 渲染与 FFmpeg BT.709 母版混流。
+只需给 Agent 一首无损歌曲（`.wav`）、歌词与视觉主题，即可一键复用完整工业化管线：音频节拍 / 3 频段能量 / 逐字起音解析、严格防穿模的程序化黑胶与大戏院母机硬件、8 机位零动态模糊拖影切镜、原生 C++ `AVERAGE` 3D 噪波场消融、真实 WAV 16 段硬件 VU 电平表烘焙、双光棚拍 Lookdev 质检、微批次防回收云端 GPU 农场调度、带柔光压暗条的同步字幕 BT.709 母版封装，以及标准 `4:3` / `3:4` 社交封面生成。
+
+![v2.0 大戏院旗舰版纯程序化 4 机位展示：大戏院拱顶唱机主视、海棠折门与三角钢琴、水晶吊灯双人舞丝带、54° 高空摇臂舞池](assets/showcase/cinema_edition_2x2.jpg)
+
+> *上图（**v2.0 大戏院版**）：直接由仓库内置 `cinema_stage_jazz.py` 100% 纯程序化 Cycles AgX 渲染直出（大戏院拱顶唱机闭环锚点 → 推开海棠玻璃折门与三角钢琴 → 垂降双层水晶吊灯双人舞与玫瑰金丝带 → 54° 高空摇臂万花舞池）——零外部贴图、零外部字体、零真人肖像。*
 
 ![纯程序化棚拍效果：夜景主视、VU 与面板微距、中性光几何微槽质检、10 球 AgX 材质校准阵](assets/showcase/hero_showcase_2x2.jpg)
 
-> *上图：直接由仓库内置 `lookdev_studio.py` 100% 纯程序化 Cycles AgX 渲染直出（月夜主视 → 前面板 VU 与铭牌微距 → 中性光几何与黑胶微槽质检 → 10 种材质球校准阵）——零外部贴图、零外部字体、零第三方素材与零真人肖像。*
+> *上图（**v1 经典版**）：直接由仓库内置 `lookdev_studio.py` 100% 纯程序化 Cycles AgX 渲染直出（月夜主视 → 前面板 VU 与铭牌微距 → 中性光几何与黑胶微槽质检 → 10 种材质球校准阵）。*
 
 ---
 
@@ -49,6 +53,43 @@ blender -b --python skills/vinyl-turntable-mv/assets/templates/turntable_kit/sta
 ![纯程序化开箱起点场景直出渲染效果](assets/showcase/starter_kit_preview.jpg)
 
 > *上图：直接由 `starter_scene.py` 100% 纯程序化 Cycles 着色器直出——无需任何外部贴图、外部字体或第三方模型。*
+
+### v2.0 大戏院 8 机位旗舰版快速上手（零外部贴图）
+
+一行命令生成带 8 组平衡机位、三幕变形舞台（爵士卡座 → 推开海棠玻璃折门与三角钢琴 → 垂降双层水晶吊灯双人舞与探戈丝带）、3D 噪波场消融转场与三频段节拍律动灯光的大戏院黑胶工程：
+
+```bash
+# 1. 可选：从无损 WAV 提取 30 fps 三频段能量（低/中/高频+人声+起音）与拍点 JSON
+python skills/vinyl-turntable-mv/scripts/extract_3band_energy.py song.wav --out-dir ./step0 --fps 30
+
+# 2. 生成 8 机位大戏院工程 + 可选 2x2 Cycles AgX 多机位展示图
+blender -b --python skills/vinyl-turntable-mv/assets/templates/cinema_kit/cinema_stage_jazz.py -- \
+  --out ./cinema_jazz_8cam.blend \
+  --title "MIDNIGHT JAZZ" --watermark "STUDIO" \
+  --frames 600 --fps 30 \
+  --energy ./step0/energy_30fps.json --beats ./step0/beats.json \
+  --render-showcase ./cinema_showcase_2x2.jpg --samples 48
+
+# 3. 串行锁微批次云端 GPU 农场渲染（<=120 帧微批、后台重叠下载 0s 空等、自动停卡核验零计费）
+python skills/vinyl-turntable-mv/scripts/cloud_microbatch_farm.py \
+  --blend ./05_cloud.blend --out-dir ./frames_2k \
+  --start 1 --end 3000 --res 2560x1440 --samples 64 --gpu G4 --workers 2 --batch-size 120
+
+# 4. 一键封装 Clean/Master/Share 三档 BT.709 成片（同步 ASS 字幕 + 余弦柔光压暗条 + 12 帧终审图）
+python skills/vinyl-turntable-mv/scripts/master_with_subtitles.py \
+  --frames ./frames_2k --start 1 --end 3000 --fps 30 \
+  --audio ./song_master.wav --srt ./lyrics_synced.srt --sub-offset -1.14 \
+  --slug midnight_jazz_2K30 --out-dir ./deliverables
+
+# 5. 直出标准 4:3 横版（1920x1440）与 3:4 竖版（1242x1656）无损社交封面
+python skills/vinyl-turntable-mv/scripts/make_social_covers.py \
+  --hero ./frames_2k/f2220.png \
+  --strip ./frames_2k/f0870.png ./frames_2k/f1560.png ./frames_2k/f2640.png \
+  --strip-labels "Ⅰ 爵士舞厅" "Ⅱ 海棠折门" "Ⅲ 水晶穹顶" \
+  --artist "歌手名" --song-line1 "第一行歌名" --song-line2 "第二行歌名" \
+  --tagline "3D微缩黑胶舞台" --badge "8机位旗舰版" \
+  --out-dir ./deliverables/covers --include-9x16
+```
 
 ### 独立运行音频分析与渲染工具链
 
@@ -89,7 +130,9 @@ python skills/vinyl-turntable-mv/scripts/mux_master_mp4.py \
 2. **解耦双轴万向唱臂 + 精准落针逆解（IK）**：将 Z 轴偏航（`Yaw`）与 Y 轴俯仰（`Lift`）解耦到嵌套 Empty 枢轴，由 `p_tip_local = R_y(-pitch_play) @ (arm_l, 0, dz)` 反解蓝宝石针尖局部坐标，彻底杜绝万向节歪斜，确保针尖零误差吻落黑胶唱纹（`z = 0.004`）。
 3. **物理级各向异性微槽黑胶着色器**：利用 `ShaderNodeTangent(RADIAL, Z)` 在 Cycles 下呈现真实黑胶双扇形高光，叠加 1D 径向噪声音轨密度带、光滑静音曲间隔离环与高频同心微槽凹凸，100% 纯程序化零贴图。
 4. **零依赖双频硬件 VU 电平表烘焙器**：纯 Python 标准库（`wave + struct + math`）直跑于 Blender 内置 Python；内置 180 Hz 二阶低通提鼓点 + 软拐点模拟压缩 + p08/p82 自适应标定 + 快起缓落弹道（`0.72 / 0.28`）+ 4 帧衰减峰值保持 + `foreach_set` 极速写入 Blender 5.x Layered Action。
-5. **Blender 5.x 实战避坑固化**：全面兼容 Layered Actions（`layers -> strips -> channelbags -> fcurves`）、`scene.render.use_persistent_data = True`、Linux 容器零报错的 `OPENIMAGEDENOISE` GPU 降噪与 FFmpeg 9+ `-fps_mode passthrough`。
+5. **8 机位零拖影切镜 + 3D 噪波消融 + 三频段节拍灯光（v2.0）**：用 8 个独立机位对象绑定 `scene.timeline_markers` 彻底消除 Cycles 动态模糊切镜拉丝；用原生 C++ `AVERAGE` 驱动 3D 球面 Perlin 噪波场完成三幕无缝消融（无需 `--enable-autoexec`）；按低/中/高频驱动拱顶跑马灯、双色霓虹、冷暖轮廓光与水晶棱镜律动，同时恒定锁定前补光确保抗洗白灯箱（`Base Color 0.008` / `Gamma 1.60` / `Fresnel*0.08` 玻璃）在 `AgX + Fog Glow` 下锐利不泛白。
+6. **微批次防回收云端农场与全套交付工具链（v2.0）**：`cloud_microbatch_farm.py` 强制串行会话锁、`≤120` 帧微批重叠下载 `0s` 空等、断连自动重排与 `Active assignments: 0` 停卡零计费核验；配套 `master_with_subtitles.py`（余弦柔光压暗条 + 12 帧终审图 + 首尾 `MAD/PSNR` 闭环审计）与 `make_social_covers.py`（标准 `4:3` 横版与 `3:4` 巨字歌名竖版封面）。
+7. **Blender 5.x 实战避坑固化**：全面兼容 Layered Actions（`layers -> strips -> channelbags -> fcurves`）、Blender 5.3 `CompositorNodeGlare` 新节点接口、`scene.render.use_persistent_data = True`、Linux 容器零报错的 `OPENIMAGEDENOISE` GPU 降噪与 FFmpeg 9+ `-fps_mode passthrough`。
 
 ---
 
@@ -100,34 +143,44 @@ vinyl-turntable-mv/
 ├── README.md                        # 英文主文档
 ├── README.zh-CN.md                  # 中文说明文档
 ├── LICENSE                          # MIT 开源协议
-├── assets/showcase/                 # 实战参考预览图 & 纯程序化起点预览图
+├── assets/showcase/                 # 100% 纯程序化 Cycles AgX 展示图（v1 & v2）
 ├── skills/vinyl-turntable-mv/
 │   ├── SKILL.md                     # Agent Skill 核心入口与 7 步 SOP
-│   ├── references/                  # 按需加载的 4 份深度技术手册
+│   ├── references/                  # 按需加载的 5 份深度技术手册
 │   │   ├── coordinate-and-hardware-spec.md
 │   │   ├── stage-and-animation-playbook.md
 │   │   ├── lookdev-and-materials.md
-│   │   └── render-and-delivery-pipeline.md
+│   │   ├── render-and-delivery-pipeline.md
+│   │   └── cinema-multicam-and-cloud-farm.md
 │   ├── scripts/                     # 独立命令行工具脚本
 │   │   ├── analyze_beats.py
+│   │   ├── extract_3band_energy.py
 │   │   ├── align_char_onsets.py
 │   │   ├── vu_meter_baker.py
 │   │   ├── pack_for_cloud.py
 │   │   ├── render_batch_optix.py
+│   │   ├── cloud_microbatch_farm.py
 │   │   ├── mux_master_mp4.py
+│   │   ├── master_with_subtitles.py
+│   │   ├── make_social_covers.py
 │   │   └── colab_render.sh
 │   └── assets/templates/
-│       ├── turntable_kit/           # 参数化程序化唱片机硬件与动画套件
+│       ├── turntable_kit/           # 经典 v1 参数化唱片机硬件与双光棚拍套件
 │       │   ├── __init__.py
 │       │   ├── primitives.py
 │       │   ├── turntable_hardware.py
 │       │   ├── anim_helpers.py
 │       │   ├── lookdev_studio.py
 │       │   └── starter_scene.py
+│       ├── cinema_kit/              # 旗舰 v2 8 机位大戏院唱机与三幕舞台套件
+│       │   ├── __init__.py
+│       │   ├── cinema_audio_driver.py
+│       │   ├── cinema_turntable.py
+│       │   └── cinema_stage_jazz.py
 │       └── project_layout/
 │           └── timeline_schema.json
 └── tests/
-    └── test_skill_kit.py            # 自动化单元测试 + 语法检查 + 隐私/硬编码扫描
+    └── test_skill_kit.py            # 自动化单元测试 + 语法检查 + 链接与隐私脱敏扫描
 ```
 
 ---

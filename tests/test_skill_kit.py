@@ -23,6 +23,8 @@ SKILL_DIR = REPO_ROOT / "skills" / "vinyl-turntable-mv"
 SCRIPTS_DIR = SKILL_DIR / "scripts"
 sys.path.insert(0, str(SCRIPTS_DIR))
 
+import cloud_microbatch_farm  # noqa: E402
+import extract_3band_energy  # noqa: E402
 import vu_meter_baker  # noqa: E402
 
 
@@ -73,7 +75,9 @@ class TestSkillKit(unittest.TestCase):
         self.assertIn("description:", fm)
 
         link_re = re.compile(r"\[[^\]]+\]\(([^)]+)\)")
-        for md_path in (skill_md, REPO_ROOT / "README.md", REPO_ROOT / "README.zh-CN.md"):
+        md_paths = list(REPO_ROOT.rglob("*.md"))
+        self.assertGreaterEqual(len(md_paths), 7)
+        for md_path in md_paths:
             content = md_path.read_text(encoding="utf-8")
             for target in link_re.findall(content):
                 if target.startswith(("http://", "https://", "mailto:", "#")):
@@ -133,6 +137,54 @@ class TestSkillKit(unittest.TestCase):
             self.assertAlmostEqual(res["bpm"], 120.0, delta=3.0)
             self.assertGreaterEqual(res["beat_count"], 12)
 
+    def test_extract_3band_energy_and_farm_helpers(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            td_p = Path(td)
+            wav_p = td_p / "synth_3band.wav"
+            write_synthetic_wav(wav_p, sr=22050, duration=6.0)
+            energy, beats = extract_3band_energy.analyze_3band_wav(wav_p, fps=30)
+            self.assertEqual(energy["n_frames"], 180)
+            for band in ("rms", "bass", "mid", "vocal", "high", "onset_flux"):
+                self.assertEqual(len(energy[band]), 180)
+                self.assertTrue(all(0.0 <= v <= 1.0 for v in energy[band]))
+            self.assertGreater(sum(energy["bass"][100:170]), sum(energy["bass"][10:80]) + 10.0)
+            self.assertGreaterEqual(beats["beat_count"], 5)
+
+            # Verify farm frame scanner & micro-batch chunker enforce <= 120 frames
+            missing = cloud_microbatch_farm.scan_missing_frames(td_p, 1, 250)
+            self.assertEqual(len(missing), 250)
+            chunks = cloud_microbatch_farm.chunk_frames(missing, 200)
+            self.assertTrue(all(len(c) <= 120 for c in chunks))
+
+    def test_social_covers_and_subtitles_if_pil_available(self) -> None:
+        try:
+            from PIL import Image
+            import make_social_covers
+            import master_with_subtitles
+        except ImportError:
+            self.skipTest("Pillow/numpy not installed in current interpreter")
+        with tempfile.TemporaryDirectory() as td:
+            td_p = Path(td)
+            hero = td_p / "hero.png"
+            Image.new("RGB", (640, 360), (24, 18, 22)).save(hero)
+            im_3x4 = make_social_covers.build_vertical_cover(
+                hero_path=hero, strip_paths=[hero, hero, hero], strip_labels=["I", "II", "III"],
+                artist="ARTIST", song_line1="MIDNIGHT", song_line2="MELODY", tagline="LIVE", badge="2K MV",
+            )
+            self.assertEqual(im_3x4.size, (1242, 1656))
+            im_4x3 = make_social_covers.build_horizontal_4x3_cover(
+                hero_path=hero, artist="ARTIST", song_full="MIDNIGHT MELODY", tagline="LIVE", badge="2K MV", framed=True,
+            )
+            self.assertEqual(im_4x3.size, (1920, 1440))
+
+            srt_p = td_p / "sample.srt"
+            srt_p.write_text("1\n00:00:02,500 --> 00:00:05,000\nHello World\n", encoding="utf-8")
+            cues = master_with_subtitles.parse_srt(srt_p, offset_sec=-1.0)
+            self.assertEqual(len(cues), 1)
+            self.assertAlmostEqual(cues[0].start_sec, 1.5, places=3)
+            ass_txt = master_with_subtitles.build_ass_text(cues)
+            self.assertIn("Hello World", ass_txt)
+
     def test_privacy_and_no_hardcoded_local_paths(self) -> None:
         forbidden = [
             re.compile(r"[A-Za-z]:\\_All_Project", re.IGNORECASE),
@@ -141,6 +193,13 @@ class TestSkillKit(unittest.TestCase):
             re.compile(r"\bpc-a\b", re.IGNORECASE),
             re.compile(r"@gmail\.com", re.IGNORECASE),
             re.compile(r"王力宏"),
+            re.compile(r"蔡琴"),
+            re.compile(r"Tsai\s+Chin", re.IGNORECASE),
+            re.compile(r"陈桂珠"),
+            re.compile(r"Harutoshi\s+Noda", re.IGNORECASE),
+            re.compile(r"你不要那样看着我的眼睛"),
+            re.compile(r"dont-look-at-my-eyes", re.IGNORECASE),
+            re.compile(r"SiuYee", re.IGNORECASE),
             re.compile(r"E:\\DevTools", re.IGNORECASE),
         ]
         for ext in ("*.py", "*.md", "*.sh", "*.json"):
