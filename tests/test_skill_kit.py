@@ -185,6 +185,22 @@ class TestSkillKit(unittest.TestCase):
             ass_txt = master_with_subtitles.build_ass_text(cues)
             self.assertIn("Hello World", ass_txt)
 
+            # Verify 2K commercial promo exporter enforces exact 2560x1440 & compact KB budget
+            import export_promo_2k
+
+            grid_im = export_promo_2k.compose_2x2_grid(
+                [hero, hero, hero, hero],
+                width=2560,
+                height=1440,
+                labels=["A", "B", "C", "D"],
+            )
+            self.assertEqual(grid_im.size, (2560, 1440))
+            out_jpg = td_p / "promo_2k.jpg"
+            meta = export_promo_2k.encode_commercial_jpeg(grid_im, out_jpg, max_kb=350)
+            self.assertEqual((meta["width"], meta["height"]), (2560, 1440))
+            self.assertLessEqual(meta["kb"], 350.0)
+            self.assertTrue(meta["progressive"])
+
     def test_privacy_and_no_hardcoded_local_paths(self) -> None:
         forbidden = [
             re.compile(r"[A-Za-z]:\\_All_Project", re.IGNORECASE),

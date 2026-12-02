@@ -10,21 +10,25 @@ An open-source [Agent Skill](https://agentskills.io) and procedural Blender Pyth
 
 Give your coding agent a song (`.wav`), lyrics, and a visual theme; it brings the complete engineering playbook, zero-dependency procedural turntable & grand cinema hardware, 8-camera `timeline_markers` zero-smear cinematography, native C++ `AVERAGE` 3D-noise field dissolves, 3-band beat-reactive lighting, real WAV-driven 16-bar VU meter ballistics, dual-light Lookdev QA studio, serialized micro-batch cloud GPU farm orchestration, synced-subtitle FFmpeg BT.709 mastering, and `4:3` / `3:4` social cover tooling.
 
-![Cinema Edition v2.0 Procedural 4-Camera Showcase — Grand Cinema Turntable, Unfolding Begonia Doors & Grand Piano, Descending Crystal Chandelier Waltz & Elevated Ballroom Kaleidoscope](assets/showcase/cinema_edition_2x2.jpg)
+![Cinema Edition v2.0 True-2K Flagship Hero — Descending Crystal Chandelier Waltz & 35mm Dual-Reel Turntable (2560x1440 Cycles OptiX + AgX)](assets/showcase/cinema_hero_2k.jpg)
 
-> *Above (**v2.0 8-Camera Director's Cut**): 100% procedural Cycles AgX renders generated directly by `cinema_stage_jazz.py` (grand cinema marquee turntable loop anchor → unfolding begonia bi-fold doors & grand piano → descending crystal chandelier waltz & rose-gold tango ribbons → elevated 54° ballroom crane) — zero external textures, fonts, or portraits required.*
+> *Above (**True-2K Flagship Hero · `2560×1440` Cycles OptiX + AgX**): Descending double-tier crystal chandelier, waltzing silhouettes, rose-gold tango ribbons, 35mm dual-reel cinema projector, and marquee lighting — rendered at native 2K with 100% procedural Art Deco signage and exported via `export_promo_2k.py` as a lightweight commercial progressive JPEG.*
+
+![Cinema Edition v2.0 4-Camera Showcase — Master Veranda Anchor, Unfolding Begonia Doors & Grand Piano, Descending Crystal Chandelier Waltz & Elevated 54° Ballroom Crane](assets/showcase/cinema_edition_2x2.jpg)
+
+> *Above (**v2.0 8-Camera Director's Cut · `2560×1440` 2×2**): Cycles OptiX + AgX multi-camera showcase (master marquee turntable loop anchor → unfolding begonia bi-fold doors & grand piano → descending crystal chandelier waltz → elevated 54° ballroom crane) — zero portraits, zero copyrighted textures.*
 
 ![4 Sculptural Retro Turntable Archetypes — Corner Old Tong Lau, Grand Cinema Marquee, Harbour Star Ferry & Asymmetric Neon Boombox](assets/showcase/turntables_4styles_2x2.jpg)
 
-> *Above (**4 Procedural Turntable Archetypes**): Generated directly by `retro_turntables_4styles.py` — Corner Curved Tong Lau tenement, Grand Cinema marquee arch, Victoria Harbour Star Ferry hull, and Asymmetric Neon Boombox stack (100% procedural, zero portraits).*
+> *Above (**4 Sculptural Retro Turntable Archetypes · `2560×1440` 2×2**): Corner Curved Tong Lau tenement, Grand Cinema marquee arch, Victoria Harbour Star Ferry hull, and Asymmetric Neon Boombox stack — Cycles OptiX studio renders with procedural Art Deco signage.*
 
 ![4 Complete 16:9 Exterior Worlds & Miniature Vinyl Stages — Rainy Alley VIP Box, Silver-Halide Darkroom, Harbour Fireworks Veranda & Midnight Velvet Jazz Salon](assets/showcase/worlds_4scenes_2x2.jpg)
 
-> *Above (**4 Procedural Exterior Worlds & Stages**): Generated directly by `cinema_worlds_4scenes.py` — Rainy Alley 1992 neon portal, Silver-Halide Darkroom iris aperture, Harbour Fireworks veranda, and Midnight Velvet Jazz chandelier ballroom.*
+> *Above (**4 Complete 16:9 Exterior Worlds & Stages · `2560×1440` 2×2**): Rainy Alley 1992 neon portal, Silver-Halide Darkroom mechanical iris, Harbour Fireworks veranda, and Midnight Velvet Jazz chandelier ballroom.*
 
 ![Procedural Lookdev Showcase — Night Hero, Macro VU & Controls, Neutral Geometry QA & 10-Material AgX Calibration Board](assets/showcase/hero_showcase_2x2.jpg)
 
-> *Above (**v1 Classic Edition**): 100% procedural Cycles AgX renders generated directly by `lookdev_studio.py` (night moonlight hero → macro VU & fascia close-up → neutral geometry & vinyl micro-groove audit → 10-material PBR calibration board).*
+> *Above (**v1 Classic Edition · `2560×1440` 2×2**): 100% procedural Cycles AgX renders generated directly by `lookdev_studio.py` (night moonlight hero → macro VU & fascia close-up → neutral geometry & vinyl micro-groove audit → 10-material PBR calibration board).*
 
 ---
 
@@ -184,6 +188,7 @@ vinyl-turntable-mv/
 │       │   ├── mux_master_mp4.py
 │       │   ├── master_with_subtitles.py
 │       │   ├── make_social_covers.py
+│       │   ├── export_promo_2k.py
 │       │   └── colab_render.sh
 │       └── assets/templates/
 │           ├── turntable_kit/               # Classic v1 procedural hardware & Lookdev studio kit
