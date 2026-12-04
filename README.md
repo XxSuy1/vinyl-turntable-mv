@@ -14,21 +14,21 @@ Give your coding agent a song (`.wav`), lyrics, and a visual theme; it brings th
 
 ## v3.0 — Modular 3-Layer Asset Library (`8 × 6 × 6 = 288` Zero-Texture Worlds)
 
-![v3.0 Hero Combined 3-Layer Scene — Brass Orrery Turntable + Mariner Trunk Desk + Sunset Lighthouse Bay in Arcane Painterly Style (2560x1440 Cycles AgX)](assets/showcase/v3_hero_3layer_combined.jpg)
+![v3.0 4-World Flagship 3-Layer Showcase — Orbital Engine Megastructure (Hard-Surface PBR), Mariner Starlight Bay (Arcane Painterly), Crimson Eaves Opera Pavilion (Guofeng Craft) & Gilded Grand Opera Abyss (Cinematic Drama) (2560x1440 Cycles AgX)](assets/showcase/v3_hero_3layer_combined.jpg)
 
-> *Above (**v3.0 Flagship 3-Layer Combined Shot · `2560×1440` Cycles + AgX**): `brass_orrery` turntable + `mariner_trunk_desk` foreground stage + `sunset_lighthouse_bay` backdrop rendered in `--style arcane` (`warm_gold` mood) — 100% procedural geometry and shaders with zero external textures, portraits, or copyrighted names.*
+> *Above (**v3.0 Flagship 3-Layer Combined Worlds · `2560×1440` 2×2 Cycles + AgX**): Four full-assembly miniature worlds spanning **Hard-Surface PBR** (Orbital Engine megastructure), **Arcane Painterly 2.5D** (Mariner Starlight Bay), **Guofeng Craft** (Crimson Eaves Opera Pavilion), and **Cinematic Drama** (Gilded Grand Opera Abyss).*
 
-![v3.0 Modular Turntables 4-Up — Orbital Engine, Cryo Chess, Porcelain Pavilion & Cathedral Organ (2560x1440 Cycles AgX)](assets/showcase/v3_turntables_4up.jpg)
+![v3.0 Sculptural Turntables 4-Up — Orbital Engine, Brass Orrery, Cryo Chess & Cathedral Organ (2560x1440 Cycles AgX)](assets/showcase/v3_turntables_4up.jpg)
 
-> *Above (**v3.0 Sculptural Turntable Pack · 4 of 8 Archetypes · `2560×1440` 2×2**): `orbital_engine`, `cryo_chess`, `porcelain_pavilion`, and `cathedral_organ` — each sharing the locked metric footprint (`|X|<=0.26m, |Y|<=0.22m`, 12-inch vinyl `R=0.150m` at `Z=+0.098m`) and anti-washout ASCII front plaques.*
+> *Above (**v3.0 Sculptural Turntable Pack · 4 Signature Archetypes · `2560×1440` 2×2**): `orbital_engine`, `brass_orrery`, `cryo_chess` (`-196°C` tactical board), and `cathedral_organ` (kintsugi rose-window pipe organ) — all unified under the locked metric plinth footprint (`|X|<=0.26m, |Y|<=0.22m`, 12-inch vinyl `R=0.150m` at `Z=+0.098m`).*
 
-![v3.0 Modular Foreground Stages 4-Up — Polar Mining Pit, Rain Tram Alley, Obsidian Altar & Lotus Mirror Pier (2560x1440 Cycles AgX)](assets/showcase/v3_stages_4up.jpg)
+![v3.0 Modular Foreground Stages 4-Up — Orbital Deck, Obsidian Altar, Lotus Mirror Pier & Mariner Trunk Desk (2560x1440 Cycles AgX)](assets/showcase/v3_stages_4up.jpg)
 
-> *Above (**v3.0 Modular Stage Pack · 4 of 6 Foregrounds · `2560×1440` 2×2**): `polar_mining_pit`, `rain_tram_alley`, `obsidian_altar`, and `lotus_mirror_pier` — engineered with a universal turntable clearance socket (`|X|<=0.275m, |Y|<=0.235m`) and clean rear cliff limit (`Y<=+0.42m`).*
+> *Above (**v3.0 Modular Foreground Stage Pack · 4 Signature Foregrounds · `2560×1440` 2×2**): Heavy-industry **Orbital Deck** (`polar_mining_pit`), gilded **Obsidian Altar** (`obsidian_altar`), porcelain **Lotus Mirror Pier** (`lotus_mirror_pier`), and **Mariner Trunk Desk** (`mariner_trunk_desk`) — each engineered with a universal turntable clearance socket (`|X|<=0.275m, |Y|<=0.235m`) and clean rear cliff limit (`Y<=+0.42m`).*
 
-![v3.0 Modular Atmospheric Backdrops 4-Up — Frozen Megacity, Neon Rain Canyon, Gothic Rose Cathedral & Lantern Cloud Sea (2560x1440 Cycles AgX)](assets/showcase/v3_backdrops_4up.jpg)
+![v3.0 Monumental Atmospheric Backdrops 4-Up — Frozen Megacity, Gothic Rose Cathedral, Chandelier Abyss & Lantern Cloud Sea (2560x1440 Cycles AgX)](assets/showcase/v3_backdrops_4up.jpg)
 
-> *Above (**v3.0 Modular Backdrop Pack · 4 of 6 Worlds · `2560×1440` 2×2**): `frozen_megacity`, `neon_rain_canyon`, `gothic_rose_cathedral`, and `lantern_cloud_sea` — strictly placed behind `Y>=+0.58m` with atmospheric depth tuned for the locked `#27` 35mm hero camera.*
+> *Above (**v3.0 Monumental Backdrop Pack · 4 Signature Worlds · `2560×1440` 2×2**): **Frozen Megacity** (`frozen_megacity`), **Gothic Rose Cathedral** (`gothic_rose_cathedral`), inverted **Chandelier Abyss**, and **Lantern Cloud Sea** (`lantern_cloud_sea`) — strictly placed behind `Y>=+0.58m` with atmospheric depth tuned for the locked `#27` 35mm hero camera.*
 
 ### v3.0 Modular Asset Matrix (`288` Combinations × `3` Styles)
 

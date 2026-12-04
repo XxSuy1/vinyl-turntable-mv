@@ -14,21 +14,21 @@
 
 ## v3.0 · 三层模块化资产库（`8 × 6 × 6 = 288` 种零贴图混搭世界）
 
-![v3.0 三层合体真 2K 旗舰主视觉：黄铜星轨浑天仪唱机 + 航海箱书桌地台 + 落日灯塔海湾（arcane 厚涂油画画风，2560x1440 Cycles AgX）](assets/showcase/v3_hero_3layer_combined.jpg)
+![v3.0 三层合体真 2K 旗舰主视觉四宫格：行星发动机巨构（Hard-Surface PBR）、航海家星轨海湾（Arcane 2渲3D）、红楼飞檐古戏台（国风工艺）、鎏金歌剧院深渊（电影级戏剧光影）（2560x1440 Cycles AgX）](assets/showcase/v3_hero_3layer_combined.jpg)
 
-> *上图（**v3.0 三层合体真 2K 主视觉 · `2560×1440` Cycles + AgX**）：`brass_orrery`（星轨浑天仪唱机）+ `mariner_trunk_desk`（航海复古箱书桌）+ `sunset_lighthouse_bay`（落日灯塔海湾），以 `--style arcane`（`warm_gold` 暖金氛围）100% 纯程序化直出——零外部贴图、零真人肖像、零版权素材。*
+> *上图（**v3.0 三层合体真 2K 旗舰主视觉 · `2560×1440` 四宫格 Cycles + AgX**）：四套完整三层拼装微缩世界横跨 **Hard-Surface PBR**（行星发动机巨构）、**Arcane 2渲3D**（航海家星轨海湾）、**国风工艺**（红楼飞檐古戏台）与 **电影级戏剧光影**（鎏金歌剧院深渊）。*
 
-![v3.0 异形唱片机四宫格：轨道行星引擎、战术冰霜棋盘、青花瓷玉卷亭、圣堂管风琴金缮（2560x1440 Cycles AgX）](assets/showcase/v3_turntables_4up.jpg)
+![v3.0 异形唱片机四宫格：极地行星发动机唱机、黄铜星轨地球仪、液氮战术棋盘 -196°C、圣堂金缮管风琴（2560x1440 Cycles AgX）](assets/showcase/v3_turntables_4up.jpg)
 
-> *上图（**v3.0 原创异形唱片机包 · 8 款精选 4 款 · `2560×1440` 四宫格**）：`orbital_engine`、`cryo_chess`、`porcelain_pavilion` 与 `cathedral_organ`——严格统一公制底座包络（`|X|<=0.26m, |Y|<=0.22m`，12 寸黑胶盘 `R=0.150m @ Z=+0.098m`）与抗洗白纯 ASCII 复古铭牌。*
+> *上图（**v3.0 原创异形唱片机包 · 4 款代表机型 · `2560×1440` 四宫格**）：极地行星发动机唱机（`orbital_engine`）、黄铜星轨地球仪（`brass_orrery`）、液氮战术棋盘 `-196°C`（`cryo_chess`）与圣堂金缮管风琴（`cathedral_organ`）——严格统一公制底座包络（`|X|<=0.26m, |Y|<=0.22m`，12 寸黑胶盘 `R=0.150m @ Z=+0.098m`）。*
 
-![v3.0 模块化前景地台四宫格：极地采矿钢甲、雨夜电车石巷、金缮黑曜石祭坛、暗镜荷塘亭台（2560x1440 Cycles AgX）](assets/showcase/v3_stages_4up.jpg)
+![v3.0 模块化前景地台四宫格：赤道重工发射甲板、黑曜熔金烛台祭坛、镜花水月荷塘青瓷台、航海家复古海图皮箱桌（2560x1440 Cycles AgX）](assets/showcase/v3_stages_4up.jpg)
 
-> *上图（**v3.0 模块化前景地台包 · 6 款精选 4 款 · `2560×1440` 四宫格**）：`polar_mining_pit`、`rain_tram_alley`、`obsidian_altar` 与 `lotus_mirror_pier`——中央自动预留通用唱机卡槽（`|X|<=0.275m, |Y|<=0.235m`），后缘严控 `Y<=+0.42m`，8 台唱机即插即落零穿模。*
+> *上图（**v3.0 模块化前景地台包 · 4 款代表地台 · `2560×1440` 四宫格**）：赤道重工发射甲板（`polar_mining_pit`）、黑曜熔金烛台祭坛（`obsidian_altar`）、镜花水月荷塘青瓷台（`lotus_mirror_pier`）与航海家复古海图皮箱桌（`mariner_trunk_desk`）——中央自动预留通用唱机卡槽（`|X|<=0.275m, |Y|<=0.235m`），后缘严控 `Y<=+0.42m`，8 台唱机即插即落零穿模。*
 
-![v3.0 宏大背景世界四宫格：冰封巨城推进柱、霓虹雨夜峡谷、哥特玫瑰彩窗圣堂、暮晓云海天灯（2560x1440 Cycles AgX）](assets/showcase/v3_backdrops_4up.jpg)
+![v3.0 宏大背景世界四宫格：冰封巨构推进都市、哥特玫瑰花窗烛海、倒悬万盏水晶吊灯深渊、千灯云海秘境（2560x1440 Cycles AgX）](assets/showcase/v3_backdrops_4up.jpg)
 
-> *上图（**v3.0 沉浸式背景世界包 · 6 款精选 4 款 · `2560×1440` 四宫格**）：`frozen_megacity`、`neon_rain_canyon`、`gothic_rose_cathedral` 与 `lantern_cloud_sea`——严格布局于 `Y>=+0.58m` 远景带，贴合锁定 `#27` 35mm 主机位自带景深氛围与层级压暗。*
+> *上图（**v3.0 沉浸式背景世界包 · 4 款代表远景 · `2560×1440` 四宫格**）：冰封巨构推进都市（`frozen_megacity`）、哥特玫瑰花窗烛海（`gothic_rose_cathedral`）、倒悬万盏水晶吊灯深渊（Chandelier Abyss）与千灯云海秘境（`lantern_cloud_sea`）——严格布局于 `Y>=+0.58m` 远景带，贴合锁定 `#27` 35mm 主机位自带景深氛围与层级压暗。*
 
 ### v3.0 资产总览矩阵（`288` 种自由拼装 × `3` 种画风）
 
