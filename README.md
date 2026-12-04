@@ -6,29 +6,67 @@
 
 **English** | [简体中文](README.zh-CN.md)
 
-An open-source [Agent Skill](https://agentskills.io) and procedural Blender Python toolkit for building **seamless-loop miniature vinyl turntable music videos** — now upgraded to **v2.0 (Cinema Multi-Cam Edition)** combining two shipped Cycles OptiX productions: the classic walnut-and-brass turntable (68 s / 2,040 frames) and the **8-camera 1980s retro grand cinema marquee series** (100 s / 3,000 frames @ true 2K30, 3-act transforming stages & 3-band beat-reactive lighting).
+An open-source [Agent Skill](https://agentskills.io) and procedural Blender Python toolkit for building **seamless-loop miniature vinyl turntable music videos** — now upgraded to **v3.0 (Modular 3-Layer Asset Library Edition)**! Mix and match **8 sculptural turntables × 6 foreground stages × 6 atmospheric backdrops = 288 zero-texture worlds** across **3 one-flag rendering styles (`pbr` / `arcane` / `cel`)** in a single Blender CLI command, alongside the complete **v2.0 Cinema Multi-Cam Edition** and **v1 Classic Edition** production pipelines.
 
-Give your coding agent a song (`.wav`), lyrics, and a visual theme; it brings the complete engineering playbook, zero-dependency procedural turntable & grand cinema hardware, 8-camera `timeline_markers` zero-smear cinematography, native C++ `AVERAGE` 3D-noise field dissolves, 3-band beat-reactive lighting, real WAV-driven 16-bar VU meter ballistics, dual-light Lookdev QA studio, serialized micro-batch cloud GPU farm orchestration, synced-subtitle FFmpeg BT.709 mastering, and `4:3` / `3:4` social cover tooling.
+Give your coding agent a song (`.wav`), lyrics, and a visual theme; it brings the complete engineering playbook, zero-dependency procedural 3-layer turntable/stage/backdrop packs, 8-camera `timeline_markers` zero-smear cinematography, native C++ `AVERAGE` 3D-noise field dissolves, 3-band beat-reactive lighting, real WAV-driven 16-bar VU meter ballistics, dual-light Lookdev QA studio, serialized micro-batch cloud GPU farm orchestration, synced-subtitle FFmpeg BT.709 mastering, and `4:3` / `3:4` social cover tooling.
 
-![Cinema Edition v2.0 True-2K Flagship Hero — Descending Crystal Chandelier Waltz & 35mm Dual-Reel Turntable (2560x1440 Cycles OptiX + AgX)](assets/showcase/cinema_hero_2k.jpg)
+---
 
-> *Above (**True-2K Flagship Hero · `2560×1440` Cycles OptiX + AgX**): Descending double-tier crystal chandelier, waltzing silhouettes, rose-gold tango ribbons, 35mm dual-reel cinema projector, and marquee lighting — rendered at native 2K with 100% procedural Art Deco signage and exported via `export_promo_2k.py` as a lightweight commercial progressive JPEG.*
+## v3.0 — Modular 3-Layer Asset Library (`8 × 6 × 6 = 288` Zero-Texture Worlds)
 
-![Cinema Edition v2.0 4-Camera Showcase — Master Veranda Anchor, Unfolding Begonia Doors & Grand Piano, Descending Crystal Chandelier Waltz & Elevated 54° Ballroom Crane](assets/showcase/cinema_edition_2x2.jpg)
+![v3.0 Hero Combined 3-Layer Scene — Brass Orrery Turntable + Mariner Trunk Desk + Sunset Lighthouse Bay in Arcane Painterly Style (2560x1440 Cycles AgX)](assets/showcase/v3_hero_3layer_combined.jpg)
 
-> *Above (**v2.0 8-Camera Director's Cut · `2560×1440` 2×2**): Cycles OptiX + AgX multi-camera showcase (master marquee turntable loop anchor → unfolding begonia bi-fold doors & grand piano → descending crystal chandelier waltz → elevated 54° ballroom crane) — zero portraits, zero copyrighted textures.*
+> *Above (**v3.0 Flagship 3-Layer Combined Shot · `2560×1440` Cycles + AgX**): `brass_orrery` turntable + `mariner_trunk_desk` foreground stage + `sunset_lighthouse_bay` backdrop rendered in `--style arcane` (`warm_gold` mood) — 100% procedural geometry and shaders with zero external textures, portraits, or copyrighted names.*
 
-![4 Sculptural Retro Turntable Archetypes — Corner Old Tong Lau, Grand Cinema Marquee, Harbour Star Ferry & Asymmetric Neon Boombox](assets/showcase/turntables_4styles_2x2.jpg)
+![v3.0 Modular Turntables 4-Up — Orbital Engine, Cryo Chess, Porcelain Pavilion & Cathedral Organ (2560x1440 Cycles AgX)](assets/showcase/v3_turntables_4up.jpg)
 
-> *Above (**4 Sculptural Retro Turntable Archetypes · `2560×1440` 2×2**): Corner Curved Tong Lau tenement, Grand Cinema marquee arch, Victoria Harbour Star Ferry hull, and Asymmetric Neon Boombox stack — Cycles OptiX studio renders with procedural Art Deco signage.*
+> *Above (**v3.0 Sculptural Turntable Pack · 4 of 8 Archetypes · `2560×1440` 2×2**): `orbital_engine`, `cryo_chess`, `porcelain_pavilion`, and `cathedral_organ` — each sharing the locked metric footprint (`|X|<=0.26m, |Y|<=0.22m`, 12-inch vinyl `R=0.150m` at `Z=+0.098m`) and anti-washout ASCII front plaques.*
 
-![4 Complete 16:9 Exterior Worlds & Miniature Vinyl Stages — Rainy Alley VIP Box, Silver-Halide Darkroom, Harbour Fireworks Veranda & Midnight Velvet Jazz Salon](assets/showcase/worlds_4scenes_2x2.jpg)
+![v3.0 Modular Foreground Stages 4-Up — Polar Mining Pit, Rain Tram Alley, Obsidian Altar & Lotus Mirror Pier (2560x1440 Cycles AgX)](assets/showcase/v3_stages_4up.jpg)
 
-> *Above (**4 Complete 16:9 Exterior Worlds & Stages · `2560×1440` 2×2**): Rainy Alley 1992 neon portal, Silver-Halide Darkroom mechanical iris, Harbour Fireworks veranda, and Midnight Velvet Jazz chandelier ballroom.*
+> *Above (**v3.0 Modular Stage Pack · 4 of 6 Foregrounds · `2560×1440` 2×2**): `polar_mining_pit`, `rain_tram_alley`, `obsidian_altar`, and `lotus_mirror_pier` — engineered with a universal turntable clearance socket (`|X|<=0.275m, |Y|<=0.235m`) and clean rear cliff limit (`Y<=+0.42m`).*
 
-![Procedural Lookdev Showcase — Night Hero, Macro VU & Controls, Neutral Geometry QA & 10-Material AgX Calibration Board](assets/showcase/hero_showcase_2x2.jpg)
+![v3.0 Modular Atmospheric Backdrops 4-Up — Frozen Megacity, Neon Rain Canyon, Gothic Rose Cathedral & Lantern Cloud Sea (2560x1440 Cycles AgX)](assets/showcase/v3_backdrops_4up.jpg)
 
-> *Above (**v1 Classic Edition · `2560×1440` 2×2**): 100% procedural Cycles AgX renders generated directly by `lookdev_studio.py` (night moonlight hero → macro VU & fascia close-up → neutral geometry & vinyl micro-groove audit → 10-material PBR calibration board).*
+> *Above (**v3.0 Modular Backdrop Pack · 4 of 6 Worlds · `2560×1440` 2×2**): `frozen_megacity`, `neon_rain_canyon`, `gothic_rose_cathedral`, and `lantern_cloud_sea` — strictly placed behind `Y>=+0.58m` with atmospheric depth tuned for the locked `#27` 35mm hero camera.*
+
+### v3.0 Modular Asset Matrix (`288` Combinations × `3` Styles)
+
+| Layer | Count | Built-In Themes (100% Procedural, Zero External Textures) |
+| :--- | :---: | :--- |
+| **Layer 1 · Turntables** (`turntable_pack.py`) | **8** | `orbital_engine`, `brass_orrery`, `cryo_chess`, `tramway_1987`, `clockwork_reliquary`, `porcelain_pavilion`, `grand_opera`, `cathedral_organ` |
+| **Layer 2 · Stages** (`stage_pack.py`) | **6** | `polar_mining_pit`, `rain_tram_alley`, `obsidian_altar`, `lotus_mirror_pier`, `opera_velvet_stage`, `mariner_trunk_desk` |
+| **Layer 3 · Backdrops** (`backdrop_pack.py`) | **6** | `frozen_megacity`, `neon_rain_canyon`, `gothic_rose_cathedral`, `moonlit_ink_pavilion`, `sunset_lighthouse_bay`, `lantern_cloud_sea` |
+| **Rendering Styles** (`--style`) | **3** | `pbr` (hard-surface PBR + Fog Glow) · `arcane` (3-pass impasto + Blender 5.3 Anisotropic Kuwahara + subtle charcoal ink) · `cel` (Cycles-native `Normal·KeyDir` hybrid cel + Fresnel rim, zero Freestyle bottleneck) |
+| **Lighting Moods** (`--mood`) | **4** | `warm_gold` · `cyber_cold` · `crimson_noir` · `jade_dawn` (with Blender 5.3 Cycles Light Linking depth separation) |
+
+### v3.0 Mix-and-Match Quickstart (One Command)
+
+```bash
+# 1. List all 8 turntables, 6 stages, and 6 backdrops (288 combinations)
+blender -b --python skills/vinyl-turntable-mv/scripts/compose_3layer_scene.py -- --list
+
+# 2. Compose & render any 3-layer world with zero external textures
+blender -b --python skills/vinyl-turntable-mv/scripts/compose_3layer_scene.py -- \
+  --turntable brass_orrery \
+  --stage mariner_trunk_desk \
+  --backdrop sunset_lighthouse_bay \
+  --style arcane --mood warm_gold \
+  --width 1920 --height 1080 --samples 64 \
+  --out ./demo_3layer.blend \
+  --render ./demo_3layer.png
+
+# 3. Switch to hard-surface sci-fi PBR or GPU-native Cel shading with a single flag
+blender -b --python skills/vinyl-turntable-mv/scripts/compose_3layer_scene.py -- \
+  --turntable orbital_engine --stage polar_mining_pit --backdrop frozen_megacity \
+  --style pbr --mood cyber_cold --out ./sci_fi.blend --render ./sci_fi.png
+
+blender -b --python skills/vinyl-turntable-mv/scripts/compose_3layer_scene.py -- \
+  --turntable porcelain_pavilion --stage lotus_mirror_pier --backdrop moonlit_ink_pavilion \
+  --style cel --mood jade_dawn --out ./cel_pavilion.blend --render ./cel_pavilion.png
+```
+
+See the full spatial contract and CLI cookbook in [skills/vinyl-turntable-mv/references/modular_3layer_assets.md](skills/vinyl-turntable-mv/references/modular_3layer_assets.md).
 
 ---
 
@@ -42,15 +80,40 @@ Or copy `skills/vinyl-turntable-mv/` into your agent's skills directory (`.agent
 
 ### Example Prompts Once Installed
 
+- *"Compose a 3-layer Blender vinyl turntable scene pairing `brass_orrery` + `mariner_trunk_desk` + `sunset_lighthouse_bay` in `arcane` style, then render a 2K preview."*
 - *"Turn `song.wav` into a 60-second seamless-loop miniature vinyl turntable MV in Blender: late-night Tokyo jazz cafe inside the record, walnut & brass turntable, real WAV VU meter."*
 - *"Build a procedural cyberpunk record player in Blender 5.3 with a recessed platter well, anisotropic vinyl grooves, IK gimbal tonearm, and bake the 16-bar VU meter from `track.wav`."*
 - *"Run Lookdev Studio QA on our turntable hardware in both Neutral and Night moonlight rigs, then pack the `.blend` for Linux cloud GPU rendering."*
 
 ---
 
-## Out-of-the-Box Quickstart (Zero External Textures)
+## v2.0 Cinema Multi-Cam & v1 Classic Editions (Preserved & Ready)
 
-Generate a fully rigged, animated starter turntable `.blend` (with 3-second stylus drop ritual, integer-revolution vinyl spin, nocturnal lighting, and optional real WAV VU baking) in a single command:
+![Cinema Edition v2.0 True-2K Flagship Hero — Descending Crystal Chandelier Waltz & 35mm Dual-Reel Turntable (2560x1440 Cycles OptiX + AgX)](assets/showcase/cinema_hero_2k.jpg)
+
+> *Above (**v2.0 True-2K Flagship Hero · `2560×1440` Cycles OptiX + AgX**): Descending double-tier crystal chandelier, waltzing silhouettes, rose-gold tango ribbons, 35mm dual-reel cinema projector, and marquee lighting — rendered at native 2K with 100% procedural Art Deco signage and exported via `export_promo_2k.py` as a lightweight commercial progressive JPEG.*
+
+![Cinema Edition v2.0 4-Camera Showcase — Master Veranda Anchor, Unfolding Begonia Doors & Grand Piano, Descending Crystal Chandelier Waltz & Elevated 54° Ballroom Crane](assets/showcase/cinema_edition_2x2.jpg)
+
+> *Above (**v2.0 8-Camera Director's Cut · `2560×1440` 2×2**): Cycles OptiX + AgX multi-camera showcase (master marquee turntable loop anchor → unfolding begonia bi-fold doors & grand piano → descending crystal chandelier waltz → elevated 54° ballroom crane) — zero portraits, zero copyrighted textures.*
+
+![4 Sculptural Retro Turntable Archetypes — Corner Old Tong Lau, Grand Cinema Marquee, Harbour Star Ferry & Asymmetric Neon Boombox](assets/showcase/turntables_4styles_2x2.jpg)
+
+> *Above (**v2.0 4 Sculptural Retro Turntable Archetypes · `2560×1440` 2×2**): Corner Curved Tong Lau tenement, Grand Cinema marquee arch, Victoria Harbour Star Ferry hull, and Asymmetric Neon Boombox stack — Cycles OptiX studio renders with procedural Art Deco signage.*
+
+![4 Complete 16:9 Exterior Worlds & Miniature Vinyl Stages — Rainy Alley VIP Box, Silver-Halide Darkroom, Harbour Fireworks Veranda & Midnight Velvet Jazz Salon](assets/showcase/worlds_4scenes_2x2.jpg)
+
+> *Above (**v2.0 4 Complete 16:9 Exterior Worlds & Stages · `2560×1440` 2×2**): Rainy Alley 1992 neon portal, Silver-Halide Darkroom mechanical iris, Harbour Fireworks veranda, and Midnight Velvet Jazz chandelier ballroom.*
+
+![Procedural Lookdev Showcase — Night Hero, Macro VU & Controls, Neutral Geometry QA & 10-Material AgX Calibration Board](assets/showcase/hero_showcase_2x2.jpg)
+
+> *Above (**v1 Classic Edition · `2560×1440` 2×2**): 100% procedural Cycles AgX renders generated directly by `lookdev_studio.py` (night moonlight hero → macro VU & fascia close-up → neutral geometry & vinyl micro-groove audit → 10-material PBR calibration board).*
+
+---
+
+## Out-of-the-Box Classic & Cinema Quickstarts
+
+### Classic v1 Starter Turntable (Zero External Textures)
 
 ```bash
 blender -b --python skills/vinyl-turntable-mv/assets/templates/turntable_kit/starter_scene.py -- \
@@ -67,8 +130,6 @@ blender -b --python skills/vinyl-turntable-mv/assets/templates/turntable_kit/sta
 > *Above: Rendered directly from `starter_scene.py` using 100% procedural Cycles shaders — zero external textures, fonts, or models required.*
 
 ### Cinema Edition v2.0 Quickstart (8 Cameras, 3 Acts & Beat-Reactive Lighting)
-
-Generate a complete 8-camera, 3-act transforming retro cinema jazz turntable `.blend` (marquee arch, 35mm dual-reel projector, anti-washout backlit signbox, unfolding begonia doors & grand piano, descending crystal chandelier waltz, native 3D-noise dissolves, and 3-band beat-reactive lighting) with zero external textures:
 
 ```bash
 # 1. Optional: extract 30 fps 3-band energy (low/mid/high + vocal + onset) & beats from WAV
@@ -110,7 +171,7 @@ python skills/vinyl-turntable-mv/scripts/make_social_covers.py \
   --out-dir ./deliverables/covers --include-9x16
 ```
 
-### Analyze Audio & Bake VU Meter Standalone
+### Analyze Audio, Lookdev QA, Cloud Pack & Deterministic Render
 
 ```bash
 # 1. Extract BPM, beats, 4-beat downbeat bar phase, and per-bar dB loudness
@@ -122,24 +183,20 @@ python skills/vinyl-turntable-mv/scripts/align_char_onsets.py song.wav lyrics.sr
 
 # 3. Inspect 16-bar hardware VU meter ballistics from pure Python stdlib (zero pip packages!)
 python skills/vinyl-turntable-mv/scripts/vu_meter_baker.py song.wav --frame-start 1 --frame-end 900 --fps 30
-```
 
-### Lookdev Studio QA, Cloud Pack & Deterministic Render
-
-```bash
-# Headless dual-light Lookdev Studio (material ball calibration + Night/Neutral turntable QA)
+# 4. Headless dual-light Lookdev Studio (material ball calibration + Night/Neutral turntable QA)
 blender -b --python skills/vinyl-turntable-mv/assets/templates/turntable_kit/lookdev_studio.py -- \
   --target all --out ./lookdev_qa --samples 48
 
-# Pack all textures & fonts, strip VSE audio, save compressed Linux-ready .blend
+# 5. Pack all textures & fonts, strip VSE audio, save compressed Linux-ready .blend
 blender -b ./04_anim_full.blend --python skills/vinyl-turntable-mv/scripts/pack_for_cloud.py -- \
   --out ./05_cloud.blend --report ./pack_report.json
 
-# 3-frame probe first, then resumable Cycles OptiX + OIDN GPU batch render
+# 6. 3-frame probe first, then resumable Cycles OptiX + OIDN GPU batch render
 blender -b ./05_cloud.blend --python skills/vinyl-turntable-mv/scripts/render_batch_optix.py -- \
   --start 1 --end 300 --out ./frames --samples 96 --res 1920x1080 --probe
 
-# Deterministic FFmpeg BT.709 master mux + automatic ffprobe frame/drift check
+# 7. Deterministic FFmpeg BT.709 master mux + automatic ffprobe frame/drift check
 python skills/vinyl-turntable-mv/scripts/mux_master_mp4.py \
   --frames ./frames --start 1 --end 300 --fps 30 \
   --audio ./song.wav --out ./master_1080p30.mp4 --crf 12
@@ -149,13 +206,12 @@ python skills/vinyl-turntable-mv/scripts/mux_master_mp4.py \
 
 ## Key Engineering Highlights
 
-- **Strict Mechanical & Clearance Contract**: `3.00 × 2.48` stepped lacquer plinth (`z = -0.470..-0.050`), real recessed platter well (`r = 1.052`), 72-dot stepped bronze platter rim (`r = 1.000..1.045`), flush vinyl plane (`Z0 = 0.000`), optional 8-sector outer stage ring (`r = 0.970..1.300`), and corner controls guaranteed collision-free (`sqrt(x² + y²) > 1.38`).
-- **Exact Gimbal Stylus IK**: Decoupled Z-yaw and Y-pitch Empty pivots solve `p_tip_local = R_y(-pitch_play) @ (arm_l, 0, dz)` so the sapphire stylus lands cleanly at `(head_r, head_deg, z = 0.004)` with zero gimbal twist.
-- **Physical Anisotropic Micro-Groove Vinyl Shader**: Radial `ShaderNodeTangent` dual-fan speculars, 1D radial noise acoustic track bands, smooth inter-track silent gaps, and high-frequency concentric micro-groove bump — 100% procedural.
+- **v3.0 Modular 3-Layer Spatial Contract (`288` Worlds)**: Strict metric envelopes (`|X|<=0.26, |Y|<=0.22` turntables, `|X|<=0.275, |Y|<=0.235` cleared stage socket & `Y<=+0.42` rear cliff, `Y>=+0.58` distant backdrops) let any of 8 turntables, 6 stages, and 6 backdrops snap together with zero clipping across 3 built-in styles (`pbr` / `arcane` painterly Kuwahara / Cycles-native `cel` without `ShaderToRGB`).
+- **Strict Mechanical & Clearance Contract (v1 Classic)**: `3.00 × 2.48` stepped lacquer plinth (`z = -0.470..-0.050`), real recessed platter well (`r = 1.052`), 72-dot stepped bronze platter rim (`r = 1.000..1.045`), flush vinyl plane (`Z0 = 0.000`), optional 8-sector outer stage ring (`r = 0.970..1.300`), and corner controls guaranteed collision-free (`sqrt(x² + y²) > 1.38`).
+- **Exact Gimbal Stylus IK & Anisotropic Micro-Groove Vinyl**: Decoupled Z-yaw and Y-pitch Empty pivots solve `p_tip_local = R_y(-pitch_play) @ (arm_l, 0, dz)` for clean sapphire stylus landing, paired with radial `ShaderNodeTangent` dual-fan specular micro-grooves.
 - **Zero-Dependency Dual-Band WAV VU Ballistics**: Pure Python `wave + struct + math` (runs natively inside Blender's embedded Python!) combining 180 Hz two-pole low-pass kick punch, soft-knee analog compression, p08/p82 auto-calibration, fast-attack/slow-release ballistics, 4-frame peak-hold decay, and fast `foreach_set` Blender 5.x Layered Action baking.
-- **8-Camera Zero-Smear Cinema Rig & 3D-Noise Dissolves (v2.0)**: Switches 8 independent cameras cleanly via `scene.timeline_markers` (eliminating Cycles Motion Blur cut-smear), transitions between 3 transforming acts with a native C++ `AVERAGE`-driven 3D spherical + Perlin noise dissolve (works without `--enable-autoexec`), and pulses marquee bulbs, neon tubes, rim lights, and chandelier prisms across 3 audio bands while holding front signbox fill constant.
-- **Anti-Washout Backlit Signbox & Serialized Cloud Micro-Batch Farm (v2.0)**: Calibrated near-black diffuse + `Gamma 1.60` emissive signbox + `Fresnel * 0.08` glass stays razor-sharp under `AgX` + `Fog Glow`; `cloud_microbatch_farm.py` serializes session locks, overlaps `<= 120`-frame downloads for `0 s` GPU idle, auto-requeues transient drops, and enforces `Active assignments: 0` zero-billing verification.
-- **Blender 5.x Production Safeguards**: Layered Actions (`layers -> strips -> channelbags -> fcurves`), Blender 5.3 `CompositorNodeGlare` socket compatibility, `scene.render.use_persistent_data = True`, Linux-safe `OPENIMAGEDENOISE` GPU denoising, and FFmpeg 9+ `-fps_mode passthrough`.
+- **8-Camera Zero-Smear Cinema Rig & 3D-Noise Dissolves (v2.0)**: Switches 8 independent cameras cleanly via `scene.timeline_markers` (eliminating Cycles Motion Blur cut-smear), transitions between 3 transforming acts with a native C++ `AVERAGE`-driven 3D spherical + Perlin noise dissolve (works without `--enable-autoexec`), and pulses marquee lights across 3 audio bands.
+- **Anti-Washout Plaques & Headless Blender 5.3 Safeguards**: Calibrated near-black diffuse (`0.008`, `Roughness 0.72`, `Specular 0.02`) plaques stay razor-sharp under `AgX` + `Fog Glow`; `compositor_device = "CPU"` prevents headless Linux EGL crashes; Layered Actions, `OPENIMAGEDENOISE` GPU denoising, and FFmpeg BT.709 matrix calibration are baked in across all toolkits.
 
 ---
 
@@ -167,17 +223,19 @@ vinyl-turntable-mv/
 ├── README.zh-CN.md
 ├── LICENSE
 ├── assets/
-│   └── showcase/                            # 100% procedural Cycles AgX showcase renders (v1 & v2)
+│   └── showcase/                            # True-2K (2560x1440) progressive JPEG renders (v1, v2 & v3)
 ├── skills/
 │   └── vinyl-turntable-mv/
-│       ├── SKILL.md                         # Concise Agent Skill entry point & 7-step SOP
+│       ├── SKILL.md                         # Concise Agent Skill entry point & SOP
 │       ├── references/                      # Progressive-disclosure technical manuals
+│       │   ├── modular_3layer_assets.md     # v3.0 3-layer spatial contract, 288-combo catalog & CLI
 │       │   ├── coordinate-and-hardware-spec.md
 │       │   ├── stage-and-animation-playbook.md
 │       │   ├── lookdev-and-materials.md
 │       │   ├── render-and-delivery-pipeline.md
 │       │   └── cinema-multicam-and-cloud-farm.md
 │       ├── scripts/                         # Standalone CLI tooling
+│       │   ├── compose_3layer_scene.py      # v3.0 8x6x6 modular scene composer CLI
 │       │   ├── analyze_beats.py
 │       │   ├── extract_3band_energy.py
 │       │   ├── align_char_onsets.py
@@ -191,6 +249,12 @@ vinyl-turntable-mv/
 │       │   ├── export_promo_2k.py
 │       │   └── colab_render.sh
 │       └── assets/templates/
+│           ├── modular_3layer/              # v3.0 3-layer modular library (8 turntables, 6 stages, 6 backdrops)
+│           │   ├── __init__.py
+│           │   ├── stylized_kit.py
+│           │   ├── turntable_pack.py
+│           │   ├── stage_pack.py
+│           │   └── backdrop_pack.py
 │           ├── turntable_kit/               # Classic v1 procedural hardware & Lookdev studio kit
 │           │   ├── __init__.py
 │           │   ├── primitives.py
@@ -208,7 +272,7 @@ vinyl-turntable-mv/
 │           └── project_layout/
 │               └── timeline_schema.json
 └── tests/
-    └── test_skill_kit.py                    # Unit tests + AST check + link & privacy audit
+    └── test_skill_kit.py                    # Unit tests + AST check + 2K JPEG & privacy/IP audit
 ```
 
 ---
@@ -220,11 +284,12 @@ python tests/test_skill_kit.py
 ```
 
 Verifies:
+- All v3.0 modular 3-layer modules (`stylized_kit`, `turntable_pack`, `stage_pack`, `backdrop_pack`, `compose_3layer_scene`) exist, parse cleanly via `ast.parse`, and export required contracts
+- All four v3.0 showcase images (`v3_*.jpg`) exist as `2560×1440` progressive JPEGs within `<= 750 KB`
 - `vu_meter_baker.py` ballistic behavior on synthetic kick/verse/chorus PCM WAVs (pure stdlib)
 - `analyze_beats.py` BPM & downbeat phase accuracy on synthetic 120 BPM click tracks (when NumPy/SciPy installed)
-- Valid Python syntax across every script & template module
-- Valid `SKILL.md` YAML frontmatter & relative link integrity
-- Zero leaked local paths, private IPs, or personal emails
+- Valid Python syntax across every script & template module, valid `SKILL.md` YAML frontmatter & relative link integrity
+- Zero leaked local paths, private IPs, personal handles/emails, or copyrighted song/artist/IP names
 
 ---
 

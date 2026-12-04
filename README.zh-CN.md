@@ -1,4 +1,4 @@
-# vinyl-turntable-mv（Blender 微缩黑胶唱片机 MV 开源 Skill）
+# vinyl-turntable-mv（Blender 微缩黑胶唱片机 MV 开源 Skill 与三层模块化资产库）
 
 [![Agent Skills](https://img.shields.io/badge/Agent_Skills-Compatible-2ea44f?style=flat-square)](https://agentskills.io)
 [![Blender](https://img.shields.io/badge/Blender-5.3%20%7C%204.x-EA7600?style=flat-square&logo=blender&logoColor=white)](https://www.blender.org/)
@@ -6,29 +6,67 @@
 
 [English](README.md) | **简体中文**
 
-一套面向 AI Agent 与创作者的开源 [Agent Skill](https://agentskills.io) 与 Blender 程序化建模工具库，专门用于制作**首尾像素级无缝闭环的 3D 微缩黑胶唱片机音乐短片（MV）**——现已升级至 **v2.0（大戏院多机位旗舰版）**，融合两套完整交付的 Cycles OptiX 实战管线：经典胡桃木黄铜黑胶唱机（68 秒 / 2,040 帧）与 **80 年代复古大戏院 8 机位多幕微缩舞台系列**（100 秒 / 3,000 帧真 2K30、三幕动态转场与三频段节拍律动灯光）。
+一套面向 AI Agent 与创作者的开源 [Agent Skill](https://agentskills.io) 与 Blender 程序化建模资产库，专门用于制作**首尾无缝闭环的 3D 微缩黑胶唱片机音乐短片（MV）**——现已重磅升级至 **v3.0（三层模块化资产库旗舰版）**！将微缩世界解耦为 **「8 款异形唱片机 × 6 款前景地台 × 6 款宏大背景」= 288 种零外部贴图自由混搭世界**，一行命令即可在 **`pbr`（科幻硬表面）/ `arcane`（厚涂油画 2渲3D）/ `cel`（GPU 原生动漫赛璐璐）** 三种画风间一键切换，同时完整保留 **v2.0 大戏院 8 机位版** 与 **v1 经典版** 全部工业化脚本。
 
-只需给 Agent 一首无损歌曲（`.wav`）、歌词与视觉主题，即可一键复用完整工业化管线：音频节拍 / 3 频段能量 / 逐字起音解析、严格防穿模的程序化黑胶与大戏院母机硬件、8 机位零动态模糊拖影切镜、原生 C++ `AVERAGE` 3D 噪波场消融、真实 WAV 16 段硬件 VU 电平表烘焙、双光棚拍 Lookdev 质检、微批次防回收云端 GPU 农场调度、带柔光压暗条的同步字幕 BT.709 母版封装，以及标准 `4:3` / `3:4` 社交封面生成。
+只需给 Agent 一首无损歌曲（`.wav`）、歌词与视觉主题，即可一键复用完整管线：三层模块化零贴图资产拼装、音频节拍 / 3 频段能量 / 逐字起音解析、8 机位零拖影切镜、原生 C++ `AVERAGE` 3D 噪波场消融、真实 WAV 16 段硬件 VU 电平表烘焙、双光棚拍 Lookdev 质检、微批次防回收云端 GPU 农场调度、带柔光压暗条的同步字幕 BT.709 母版封装，以及标准 `4:3` / `3:4` 社交封面生成。
 
-![v2.0 大戏院旗舰版真 2K 单帧主视觉：垂降双层水晶吊灯探戈双人舞与 35mm 双盘放映唱机（2560x1440 Cycles OptiX + AgX）](assets/showcase/cinema_hero_2k.jpg)
+---
 
-> *上图（**真 2K 旗舰主视觉 · `2560×1440` Cycles OptiX + AgX**）：双层旋转水晶吊灯垂降、探戈双人舞、玫瑰金丝带、35mm 双盘放映机与跑马灯拱顶——原生 2K 渲染并经 `export_promo_2k.py` 导出为商业宣传级轻量渐进式 JPEG（零真人肖像、零版权贴图）。*
+## v3.0 · 三层模块化资产库（`8 × 6 × 6 = 288` 种零贴图混搭世界）
 
-![v2.0 大戏院旗舰版 4 机位展示：大戏院拱顶唱机主视、海棠折门与三角钢琴、水晶吊灯双人舞丝带、54° 高空摇臂舞池](assets/showcase/cinema_edition_2x2.jpg)
+![v3.0 三层合体真 2K 旗舰主视觉：黄铜星轨浑天仪唱机 + 航海箱书桌地台 + 落日灯塔海湾（arcane 厚涂油画画风，2560x1440 Cycles AgX）](assets/showcase/v3_hero_3layer_combined.jpg)
 
-> *上图（**v2.0 8 机位导演剪辑版 · `2560×1440` 四宫格**）：Cycles OptiX + AgX 多机位实机渲染（大戏院拱顶唱机闭环锚点 → 推开海棠玻璃折门与三角钢琴 → 垂降双层水晶吊灯双人舞 → 54° 高空摇臂万花舞池），全套灯箱与黑胶封套均为复古 Art Deco 程序化脱敏贴图。*
+> *上图（**v3.0 三层合体真 2K 主视觉 · `2560×1440` Cycles + AgX**）：`brass_orrery`（星轨浑天仪唱机）+ `mariner_trunk_desk`（航海复古箱书桌）+ `sunset_lighthouse_bay`（落日灯塔海湾），以 `--style arcane`（`warm_gold` 暖金氛围）100% 纯程序化直出——零外部贴图、零真人肖像、零版权素材。*
 
-![4 款 80 年代港风异形唱机棚拍：转角老唐楼、复古大戏院、维港天星小轮、港风不对称霓虹叠机](assets/showcase/turntables_4styles_2x2.jpg)
+![v3.0 异形唱片机四宫格：轨道行星引擎、战术冰霜棋盘、青花瓷玉卷亭、圣堂管风琴金缮（2560x1440 Cycles AgX）](assets/showcase/v3_turntables_4up.jpg)
 
-> *上图（**4 款复古港风异形唱机 · `2560×1440` 四宫格**）：转角圆弧老唐楼（骑楼+天台水箱+鱼骨天线）、80 年代大戏院、维港天星小轮船体、港风不对称霓虹叠机（Cycles OptiX 高精棚拍，零肖像）。*
+> *上图（**v3.0 原创异形唱片机包 · 8 款精选 4 款 · `2560×1440` 四宫格**）：`orbital_engine`、`cryo_chess`、`porcelain_pavilion` 与 `cathedral_organ`——严格统一公制底座包络（`|X|<=0.26m, |Y|<=0.22m`，12 寸黑胶盘 `R=0.150m @ Z=+0.098m`）与抗洗白纯 ASCII 复古铭牌。*
 
-![4 套 16:9 电影大世界与盘心微缩舞台：花样年华雨巷包厢、银盐暗房瞳孔光城、维港夜渡烟火露台、午夜红丝绒爵士舞厅](assets/showcase/worlds_4scenes_2x2.jpg)
+![v3.0 模块化前景地台四宫格：极地采矿钢甲、雨夜电车石巷、金缮黑曜石祭坛、暗镜荷塘亭台（2560x1440 Cycles AgX）](assets/showcase/v3_stages_4up.jpg)
 
-> *上图（**4 套 16:9 电影大世界与微缩舞台 · `2560×1440` 四宫格**）：花样年华雨巷红门、银盐胶片暗房机械光圈、维港夜渡天星烟火露台、午夜红丝绒爵士水晶舞厅。*
+> *上图（**v3.0 模块化前景地台包 · 6 款精选 4 款 · `2560×1440` 四宫格**）：`polar_mining_pit`、`rain_tram_alley`、`obsidian_altar` 与 `lotus_mirror_pier`——中央自动预留通用唱机卡槽（`|X|<=0.275m, |Y|<=0.235m`），后缘严控 `Y<=+0.42m`，8 台唱机即插即落零穿模。*
 
-![纯程序化棚拍效果：夜景主视、VU 与面板微距、中性光几何微槽质检、10 球 AgX 材质校准阵](assets/showcase/hero_showcase_2x2.jpg)
+![v3.0 宏大背景世界四宫格：冰封巨城推进柱、霓虹雨夜峡谷、哥特玫瑰彩窗圣堂、暮晓云海天灯（2560x1440 Cycles AgX）](assets/showcase/v3_backdrops_4up.jpg)
 
-> *上图（**v1 经典版 · `2560×1440` 四宫格**）：直接由仓库内置 `lookdev_studio.py` 100% 纯程序化 Cycles AgX 渲染直出（月夜主视 → 前面板 VU 与铭牌微距 → 中性光几何与黑胶微槽质检 → 10 种材质球校准阵）。*
+> *上图（**v3.0 沉浸式背景世界包 · 6 款精选 4 款 · `2560×1440` 四宫格**）：`frozen_megacity`、`neon_rain_canyon`、`gothic_rose_cathedral` 与 `lantern_cloud_sea`——严格布局于 `Y>=+0.58m` 远景带，贴合锁定 `#27` 35mm 主机位自带景深氛围与层级压暗。*
+
+### v3.0 资产总览矩阵（`288` 种自由拼装 × `3` 种画风）
+
+| 资产层级 | 数量 | 内置原创主题（100% 纯程序化，零外部贴图） |
+| :--- | :---: | :--- |
+| **第一层 · 异形唱片机**（`turntable_pack.py`） | **8** | `orbital_engine`（行星引擎）、`brass_orrery`（星轨浑天仪）、`cryo_chess`（冰霜棋盘）、`tramway_1987`（1987 复古电车）、`clockwork_reliquary`（哥特发条电子管）、`porcelain_pavilion`（青花玉卷亭）、`grand_opera`（红丝绒歌剧院）、`cathedral_organ`（管风琴金缮） |
+| **第二层 · 前景地台**（`stage_pack.py`） | **6** | `polar_mining_pit`（极地矿坑钢台）、`rain_tram_alley`（雨夜有轨电车巷）、`obsidian_altar`（熔金黑曜石祭坛）、`lotus_mirror_pier`（黑镜荷塘亭台）、`opera_velvet_stage`（红丝绒剧院台口）、`mariner_trunk_desk`（复古航海箱桌面） |
+| **第三层 · 宏大背景**（`backdrop_pack.py`） | **6** | `frozen_megacity`（冰封巨城天际线）、`neon_rain_canyon`（霓虹雨夜峡谷）、`gothic_rose_cathedral`（哥特彩窗圣堂）、`moonlit_ink_pavilion`（月夜水墨楼阁）、`sunset_lighthouse_bay`（落日灯塔海湾）、`lantern_cloud_sea`（云海天灯长夜） |
+| **一键画风切换**（`--style`） | **3** | `pbr`（纯硬表面写实 + 辉光） · `arcane`（三层程序化厚涂笔触 + Blender 5.3 各向异性 Kuwahara + 克制炭笔棱线） · `cel`（Cycles 原生法线点积赛璐璐 + 菲涅尔轮廓光，零 Freestyle 瓶颈） |
+| **情绪灯光预设**（`--mood`） | **4** | `warm_gold`（暖金剧场） · `cyber_cold`（冷青科幻） · `crimson_noir`（暗红黑金） · `jade_dawn`（青玉晨曦），原生搭配 Blender 5.3 Cycles Light Linking 三层光影主次分离 |
+
+### v3.0 一行命令自由混搭上手
+
+```bash
+# 1. 查看全部 8 款唱机 × 6 款地台 × 6 款背景（共 288 种组合清单）
+blender -b --python skills/vinyl-turntable-mv/scripts/compose_3layer_scene.py -- --list
+
+# 2. 一行命令拼装并渲染任意三层世界（零外部贴图依赖）
+blender -b --python skills/vinyl-turntable-mv/scripts/compose_3layer_scene.py -- \
+  --turntable brass_orrery \
+  --stage mariner_trunk_desk \
+  --backdrop sunset_lighthouse_bay \
+  --style arcane --mood warm_gold \
+  --width 1920 --height 1080 --samples 64 \
+  --out ./demo_3layer.blend \
+  --render ./demo_3layer.png
+
+# 3. 自由切换科幻硬表面 PBR 或 GPU 原生动漫赛璐璐画风
+blender -b --python skills/vinyl-turntable-mv/scripts/compose_3layer_scene.py -- \
+  --turntable orbital_engine --stage polar_mining_pit --backdrop frozen_megacity \
+  --style pbr --mood cyber_cold --out ./sci_fi.blend --render ./sci_fi.png
+
+blender -b --python skills/vinyl-turntable-mv/scripts/compose_3layer_scene.py -- \
+  --turntable porcelain_pavilion --stage lotus_mirror_pier --backdrop moonlit_ink_pavilion \
+  --style cel --mood jade_dawn --out ./cel_pavilion.blend --render ./cel_pavilion.png
+```
+
+完整空间坐标契约与 CLI 参数手册详见：[skills/vinyl-turntable-mv/references/modular_3layer_assets.md](skills/vinyl-turntable-mv/references/modular_3layer_assets.md)。
 
 ---
 
@@ -42,15 +80,40 @@ npx skills add XxSuy1/vinyl-turntable-mv
 
 ### 安装后可直接这样向 Agent 提问
 
+- *「用 v3.0 三层模块化资产库，把 `brass_orrery` 唱机 + `mariner_trunk_desk` 地台 + `sunset_lighthouse_bay` 背景拼成一套 `arcane` 油画风场景并渲染一张 2K 预览图。」*
 - *「帮我把 `song.wav` 做成一首 60 秒首尾闭环的 Blender 微缩黑胶唱片机 MV：盘面里是深夜东京爵士小馆，胡桃木+黄铜底座，前面板配真实 WAV 16 格 VU 电平表。」*
 - *「用 Blender 5.3 程序化生成一台赛博霓虹黑胶唱片机，带真凹陷盘井、各向异性黑胶微槽和精准落针 IK 唱臂，并用 `track.wav` 烘焙 VU 跳动。」*
 - *「对唱片机硬件跑一遍中性光+月夜双光 Lookdev 棚拍质检，然后打包成可上传 Linux 云端 GPU 渲染的压缩 `.blend`。」*
 
 ---
 
-## 开箱即用快速体验（零外部贴图依赖）
+## v2.0 大戏院多机位旗舰版 & v1 经典版（完整保留）
 
-一行命令直接生成带完整绑定、3 秒落针仪式、整数圈黑胶旋转、夜景布光和（可选）真实 WAV 电平表的起点工程：
+![v2.0 大戏院旗舰版真 2K 单帧主视觉：垂降双层水晶吊灯探戈双人舞与 35mm 双盘放映唱机（2560x1440 Cycles OptiX + AgX）](assets/showcase/cinema_hero_2k.jpg)
+
+> *上图（**v2.0 真 2K 旗舰主视觉 · `2560×1440` Cycles OptiX + AgX**）：双层旋转水晶吊灯垂降、探戈双人舞、玫瑰金丝带、35mm 双盘放映机与跑马灯拱顶——原生 2K 渲染并经 `export_promo_2k.py` 导出为商业宣传级轻量渐进式 JPEG（零真人肖像、零版权贴图）。*
+
+![v2.0 大戏院旗舰版 4 机位展示：大戏院拱顶唱机主视、海棠折门与三角钢琴、水晶吊灯双人舞丝带、54° 高空摇臂舞池](assets/showcase/cinema_edition_2x2.jpg)
+
+> *上图（**v2.0 8 机位导演剪辑版 · `2560×1440` 四宫格**）：Cycles OptiX + AgX 多机位实机渲染（大戏院拱顶唱机闭环锚点 → 推开海棠玻璃折门与三角钢琴 → 垂降双层水晶吊灯双人舞 → 54° 高空摇臂万花舞池），全套灯箱与黑胶封套均为复古 Art Deco 程序化脱敏贴图。*
+
+![4 款 80 年代港风异形唱机棚拍：转角老唐楼、复古大戏院、维港天星小轮、港风不对称霓虹叠机](assets/showcase/turntables_4styles_2x2.jpg)
+
+> *上图（**v2.0 4 款复古港风异形唱机 · `2560×1440` 四宫格**）：转角圆弧老唐楼（骑楼+天台水箱+鱼骨天线）、80 年代大戏院、维港天星小轮船体、港风不对称霓虹叠机（Cycles OptiX 高精棚拍，零肖像）。*
+
+![4 套 16:9 电影大世界与盘心微缩舞台：花样年华雨巷包厢、银盐暗房瞳孔光城、维港夜渡烟火露台、午夜红丝绒爵士舞厅](assets/showcase/worlds_4scenes_2x2.jpg)
+
+> *上图（**v2.0 4 套 16:9 电影大世界与微缩舞台 · `2560×1440` 四宫格**）：花样年华雨巷红门、银盐胶片暗房机械光圈、维港夜渡天星烟火露台、午夜红丝绒爵士水晶舞厅。*
+
+![纯程序化棚拍效果：夜景主视、VU 与面板微距、中性光几何微槽质检、10 球 AgX 材质校准阵](assets/showcase/hero_showcase_2x2.jpg)
+
+> *上图（**v1 经典版 · `2560×1440` 四宫格**）：直接由仓库内置 `lookdev_studio.py` 100% 纯程序化 Cycles AgX 渲染直出（月夜主视 → 前面板 VU 与铭牌微距 → 中性光几何与黑胶微槽质检 → 10 种材质球校准阵）。*
+
+---
+
+## 经典版与大戏院版开箱体验（零外部贴图依赖）
+
+### v1 经典起点唱机工程
 
 ```bash
 blender -b --python skills/vinyl-turntable-mv/assets/templates/turntable_kit/starter_scene.py -- \
@@ -66,9 +129,7 @@ blender -b --python skills/vinyl-turntable-mv/assets/templates/turntable_kit/sta
 
 > *上图：直接由 `starter_scene.py` 100% 纯程序化 Cycles 着色器直出——无需任何外部贴图、外部字体或第三方模型。*
 
-### v2.0 大戏院 8 机位旗舰版快速上手（零外部贴图）
-
-一行命令生成带 8 组平衡机位、三幕变形舞台（爵士卡座 → 推开海棠玻璃折门与三角钢琴 → 垂降双层水晶吊灯双人舞与探戈丝带）、3D 噪波场消融转场与三频段节拍律动灯光的大戏院黑胶工程：
+### v2.0 大戏院 8 机位旗舰版快速上手
 
 ```bash
 # 1. 可选：从无损 WAV 提取 30 fps 三频段能量（低/中/高频+人声+起音）与拍点 JSON
@@ -145,13 +206,11 @@ python skills/vinyl-turntable-mv/scripts/mux_master_mp4.py \
 
 ## 核心工程沉淀
 
-1. **严密的空间坐标与防碰撞契约**：`3.00 × 2.48` 阶梯大漆底座（四足精准落桌 `z = -0.470`，顶板 `z = -0.050`）、真凹陷唱盘井（`r = 1.052`）、72 颗立体频闪点青铜转盘缘（`r = 1.000..1.045`）、齐平黑胶舞台面（`Z0 = 0.000`）、可选八方外圈转台（`r = 0.970..1.300`），右前所有旋钮/拨杆/推子严格约束在 `sqrt(x² + y²) > 1.38`，零穿模零干涉。
-2. **解耦双轴万向唱臂 + 精准落针逆解（IK）**：将 Z 轴偏航（`Yaw`）与 Y 轴俯仰（`Lift`）解耦到嵌套 Empty 枢轴，由 `p_tip_local = R_y(-pitch_play) @ (arm_l, 0, dz)` 反解蓝宝石针尖局部坐标，彻底杜绝万向节歪斜，确保针尖零误差吻落黑胶唱纹（`z = 0.004`）。
-3. **物理级各向异性微槽黑胶着色器**：利用 `ShaderNodeTangent(RADIAL, Z)` 在 Cycles 下呈现真实黑胶双扇形高光，叠加 1D 径向噪声音轨密度带、光滑静音曲间隔离环与高频同心微槽凹凸，100% 纯程序化零贴图。
-4. **零依赖双频硬件 VU 电平表烘焙器**：纯 Python 标准库（`wave + struct + math`）直跑于 Blender 内置 Python；内置 180 Hz 二阶低通提鼓点 + 软拐点模拟压缩 + p08/p82 自适应标定 + 快起缓落弹道（`0.72 / 0.28`）+ 4 帧衰减峰值保持 + `foreach_set` 极速写入 Blender 5.x Layered Action。
-5. **8 机位零拖影切镜 + 3D 噪波消融 + 三频段节拍灯光（v2.0）**：用 8 个独立机位对象绑定 `scene.timeline_markers` 彻底消除 Cycles 动态模糊切镜拉丝；用原生 C++ `AVERAGE` 驱动 3D 球面 Perlin 噪波场完成三幕无缝消融（无需 `--enable-autoexec`）；按低/中/高频驱动拱顶跑马灯、双色霓虹、冷暖轮廓光与水晶棱镜律动，同时恒定锁定前补光确保抗洗白灯箱（`Base Color 0.008` / `Gamma 1.60` / `Fresnel*0.08` 玻璃）在 `AgX + Fog Glow` 下锐利不泛白。
-6. **微批次防回收云端农场与全套交付工具链（v2.0）**：`cloud_microbatch_farm.py` 强制串行会话锁、`≤120` 帧微批重叠下载 `0s` 空等、断连自动重排与 `Active assignments: 0` 停卡零计费核验；配套 `master_with_subtitles.py`（余弦柔光压暗条 + 12 帧终审图 + 首尾 `MAD/PSNR` 闭环审计）与 `make_social_covers.py`（标准 `4:3` 横版与 `3:4` 巨字歌名竖版封面）。
-7. **Blender 5.x 实战避坑固化**：全面兼容 Layered Actions（`layers -> strips -> channelbags -> fcurves`）、Blender 5.3 `CompositorNodeGlare` 新节点接口、`scene.render.use_persistent_data = True`、Linux 容器零报错的 `OPENIMAGEDENOISE` GPU 降噪与 FFmpeg 9+ `-fps_mode passthrough`。
+1. **v3.0 三层模块化空间契约（`288` 种零穿模组合）**：严格统一公制坐标包络（唱机 `|X|<=0.26, |Y|<=0.22`；地台中央卡槽 `|X|<=0.275, |Y|<=0.235` 净空、后悬崖严控 `Y<=+0.42`；背景严格位于 `Y>=+0.58`），配合锁定 `#27` 35mm 主机位与 `pbr / arcane / cel` 三画风一键切换（含 Cycles 原生无 `ShaderToRGB` 赛璐璐与 Blender 5.3 各向异性 Kuwahara）。
+2. **严密的硬件防碰撞契约与精准落针 IK（v1 经典）**：`3.00 × 2.48` 阶梯大漆底座、真凹陷唱盘井（`r = 1.052`）、72 颗频闪点青铜转盘缘、物理级各向异性微槽黑胶着色器（`ShaderNodeTangent(RADIAL, Z)`）与解耦双轴万向唱臂逆解。
+3. **零依赖双频硬件 VU 电平表烘焙器**：纯 Python 标准库（`wave + struct + math`）直跑于 Blender 内置 Python，支持 180 Hz 低通提鼓点、软拐点压缩、快起缓落弹道与 Blender 5.x Layered Action 极速写入。
+4. **8 机位零拖影切镜 + 3D 噪波消融 + 三频段节拍灯光（v2.0）**：用 8 个独立机位对象绑定 `scene.timeline_markers` 消除 Cycles 动态模糊切镜拉丝，用原生 C++ `AVERAGE` 驱动 3D 噪波场消融转场，并配备抗洗白铭牌/灯箱与微批次云端 GPU 农场。
+5. **Blender 5.x 实战避坑固化**：全面兼容 Layered Actions、`CompositorNodeGlare` 新接口、Linux 无头环境 `compositor_device = "CPU"` 稳定防崩、`OPENIMAGEDENOISE` GPU 降噪、以及 FFmpeg 9+ `-fps_mode passthrough` 与精确 BT.709 矩阵转换。
 
 ---
 
@@ -162,16 +221,18 @@ vinyl-turntable-mv/
 ├── README.md                        # 英文主文档
 ├── README.zh-CN.md                  # 中文说明文档
 ├── LICENSE                          # MIT 开源协议
-├── assets/showcase/                 # 100% 纯程序化 Cycles AgX 展示图（v1 & v2）
+├── assets/showcase/                 # 真 2K（2560x1440）渐进式 JPEG 展示图（v1、v2 与 v3）
 ├── skills/vinyl-turntable-mv/
-│   ├── SKILL.md                     # Agent Skill 核心入口与 7 步 SOP
-│   ├── references/                  # 按需加载的 5 份深度技术手册
+│   ├── SKILL.md                     # Agent Skill 核心入口与 SOP
+│   ├── references/                  # 按需加载的 6 份深度技术手册
+│   │   ├── modular_3layer_assets.md # v3.0 三层模块化空间契约、288 组合清单与 CLI 指南
 │   │   ├── coordinate-and-hardware-spec.md
 │   │   ├── stage-and-animation-playbook.md
 │   │   ├── lookdev-and-materials.md
 │   │   ├── render-and-delivery-pipeline.md
 │   │   └── cinema-multicam-and-cloud-farm.md
 │   ├── scripts/                     # 独立命令行工具脚本
+│   │   ├── compose_3layer_scene.py  # v3.0 8x6x6 三层模块化场景拼装 CLI
 │   │   ├── analyze_beats.py
 │   │   ├── extract_3band_energy.py
 │   │   ├── align_char_onsets.py
@@ -185,6 +246,12 @@ vinyl-turntable-mv/
 │   │   ├── export_promo_2k.py
 │   │   └── colab_render.sh
 │   └── assets/templates/
+│       ├── modular_3layer/          # v3.0 三层模块化资产包（8 唱机 / 6 地台 / 6 背景）
+│       │   ├── __init__.py
+│       │   ├── stylized_kit.py
+│       │   ├── turntable_pack.py
+│       │   ├── stage_pack.py
+│       │   └── backdrop_pack.py
 │       ├── turntable_kit/           # 经典 v1 参数化唱片机硬件与双光棚拍套件
 │       │   ├── __init__.py
 │       │   ├── primitives.py
@@ -202,7 +269,7 @@ vinyl-turntable-mv/
 │       └── project_layout/
 │           └── timeline_schema.json
 └── tests/
-    └── test_skill_kit.py            # 自动化单元测试 + 语法检查 + 链接与隐私脱敏扫描
+    └── test_skill_kit.py            # 自动化单元测试 + AST 语法 + 2K 展图校验 + 隐私/版权扫描
 ```
 
 ---
@@ -213,7 +280,7 @@ vinyl-turntable-mv/
 python tests/test_skill_kit.py
 ```
 
-自动校验：VU 电平表算法在合成节拍 WAV 上的响应曲线、节拍检测精度、全部 Python 文件语法 AST、`SKILL.md` Frontmatter 与相对链接完整性，以及零私有路径/内网 IP/个人邮箱泄漏。
+自动校验：v3.0 三层模块化资产包与拼装脚本 AST 语法和核心接口导出、全部 4 张 `v3_*.jpg` 真 2K 渐进式 JPEG 规格（`2560×1440`、`<= 750 KB`）、VU 电平表弹道、节拍检测精度、`SKILL.md` Frontmatter 与相对链接完整性，以及零私有路径/内网 IP/个人账号邮箱/版权歌名歌手名与动漫 IP 泄漏。
 
 ---
 

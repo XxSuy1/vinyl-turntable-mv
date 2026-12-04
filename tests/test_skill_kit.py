@@ -21,6 +21,8 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parent.parent
 SKILL_DIR = REPO_ROOT / "skills" / "vinyl-turntable-mv"
 SCRIPTS_DIR = SKILL_DIR / "scripts"
+MODULAR_DIR = SKILL_DIR / "assets" / "templates" / "modular_3layer"
+SHOWCASE_DIR = REPO_ROOT / "assets" / "showcase"
 sys.path.insert(0, str(SCRIPTS_DIR))
 
 import cloud_microbatch_farm  # noqa: E402
@@ -54,13 +56,97 @@ def write_synthetic_wav(path: Path, sr: int = 22050, duration: float = 6.0) -> N
         wf.writeframes(struct.pack(f"<{len(samples)}h", *samples))
 
 
+def _top_level_defined_names(tree: ast.AST) -> set[str]:
+    names: set[str] = set()
+    for node in getattr(tree, "body", []):
+        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+            names.add(node.name)
+        elif isinstance(node, ast.Assign):
+            for tgt in node.targets:
+                if isinstance(tgt, ast.Name):
+                    names.add(tgt.id)
+        elif isinstance(node, ast.AnnAssign) and isinstance(node.target, ast.Name):
+            names.add(node.target.id)
+    return names
+
+
 class TestSkillKit(unittest.TestCase):
     def test_all_python_files_parse_cleanly(self) -> None:
         py_files = list(REPO_ROOT.rglob("*.py"))
-        self.assertGreaterEqual(len(py_files), 10)
+        self.assertGreaterEqual(len(py_files), 15)
         for p in py_files:
             src = p.read_text(encoding="utf-8")
             ast.parse(src, filename=str(p))
+
+    def test_v3_modular_3layer_files_and_exports(self) -> None:
+        required_py = {
+            MODULAR_DIR / "__init__.py": set(),
+            MODULAR_DIR / "stylized_kit.py": {
+                "ensure_collection",
+                "clear_scene",
+                "add_beveled_box",
+                "add_beveled_cyl",
+                "make_pbr_mat",
+                "make_impasto_mat",
+                "make_cel_mat",
+                "make_anti_washout_plaque",
+                "setup_locked_camera",
+                "setup_render",
+                "setup_3layer_lighting",
+            },
+            MODULAR_DIR / "turntable_pack.py": {"TURNTABLE_CATALOG", "build_turntable"},
+            MODULAR_DIR / "stage_pack.py": {"STAGE_CATALOG", "build_stage"},
+            MODULAR_DIR / "backdrop_pack.py": {"BACKDROP_CATALOG", "build_backdrop"},
+            SCRIPTS_DIR / "compose_3layer_scene.py": set(),
+        }
+        for path, expected_symbols in required_py.items():
+            self.assertTrue(path.exists(), f"Missing v3.0 module: {path.relative_to(REPO_ROOT)}")
+            tree = ast.parse(path.read_text(encoding="utf-8"), filename=str(path))
+            defined = _top_level_defined_names(tree)
+            for sym in expected_symbols:
+                self.assertIn(
+                    sym,
+                    defined,
+                    f"Missing required export {sym!r} in {path.relative_to(REPO_ROOT)}",
+                )
+
+        ref_doc = SKILL_DIR / "references" / "modular_3layer_assets.md"
+        self.assertTrue(ref_doc.exists(), "Missing v3.0 reference guide modular_3layer_assets.md")
+
+    def test_v3_showcase_2k_progressive_jpegs(self) -> None:
+        expected_jpegs = [
+            "v3_hero_3layer_combined.jpg",
+            "v3_turntables_4up.jpg",
+            "v3_stages_4up.jpg",
+            "v3_backdrops_4up.jpg",
+        ]
+        try:
+            from PIL import Image
+        except ImportError:
+            Image = None
+
+        for fname in expected_jpegs:
+            p = SHOWCASE_DIR / fname
+            self.assertTrue(p.exists(), f"Missing v3.0 showcase JPEG: {p.relative_to(REPO_ROOT)}")
+            size_kb = p.stat().st_size / 1024.0
+            self.assertGreater(size_kb, 50.0, f"Showcase JPEG suspiciously tiny ({size_kb:.1f} KB): {fname}")
+            self.assertLessEqual(
+                size_kb,
+                750.0,
+                f"Showcase JPEG exceeds 750 KB commercial budget ({size_kb:.1f} KB): {fname}",
+            )
+            if Image is not None:
+                with Image.open(p) as im:
+                    self.assertEqual(im.format, "JPEG", f"{fname} must be JPEG")
+                    self.assertEqual(
+                        im.size,
+                        (2560, 1440),
+                        f"{fname} must be True 2K (2560x1440), got {im.size}",
+                    )
+                    self.assertTrue(
+                        bool(im.info.get("progressive") or im.info.get("progression")),
+                        f"{fname} must be saved as progressive JPEG",
+                    )
 
     def test_json_files_valid(self) -> None:
         for p in REPO_ROOT.rglob("*.json"):
@@ -76,7 +162,7 @@ class TestSkillKit(unittest.TestCase):
 
         link_re = re.compile(r"\[[^\]]+\]\(([^)]+)\)")
         md_paths = list(REPO_ROOT.rglob("*.md"))
-        self.assertGreaterEqual(len(md_paths), 7)
+        self.assertGreaterEqual(len(md_paths), 8)
         for md_path in md_paths:
             content = md_path.read_text(encoding="utf-8")
             for target in link_re.findall(content):
@@ -203,20 +289,30 @@ class TestSkillKit(unittest.TestCase):
 
     def test_privacy_and_no_hardcoded_local_paths(self) -> None:
         forbidden = [
+            # Private paths, LAN IPs, hostnames, emails & personal/cloud handles
             re.compile(r"[A-Za-z]:\\_All_Project", re.IGNORECASE),
             re.compile(r"C:\\Users\\", re.IGNORECASE),
+            re.compile(r"E:\\DevTools", re.IGNORECASE),
             re.compile(r"192\.168\.\d+\.\d+"),
             re.compile(r"\bpc-a\b", re.IGNORECASE),
             re.compile(r"@gmail\.com", re.IGNORECASE),
-            re.compile(r"王力宏"),
-            re.compile(r"蔡琴"),
-            re.compile(r"Tsai\s+Chin", re.IGNORECASE),
-            re.compile(r"陈桂珠"),
-            re.compile(r"Harutoshi\s+Noda", re.IGNORECASE),
-            re.compile(r"你不要那样看着我的眼睛"),
-            re.compile(r"dont-look-at-my-eyes", re.IGNORECASE),
             re.compile(r"SiuYee", re.IGNORECASE),
-            re.compile(r"E:\\DevTools", re.IGNORECASE),
+            re.compile(r"lil5uy1us|lilsuyii", re.IGNORECASE),
+            # Copyrighted song titles, singers & IP names across all projects
+            re.compile(r"王力宏|Wang\s+Leehom|Leehom", re.IGNORECASE),
+            re.compile(r"蔡琴|Tsai\s+Chin|陈桂珠|Harutoshi\s+Noda", re.IGNORECASE),
+            re.compile(r"你不要那样看着我的眼睛|dont-look-at-my-eyes", re.IGNORECASE),
+            re.compile(r"爱错|ai-cuo|花田错|hua-tian-cuo", re.IGNORECASE),
+            re.compile(r"开启新征程|new-journey-2|流浪地球|Wandering\s+Earth", re.IGNORECASE),
+            re.compile(r"双城之战|Fortiche", re.IGNORECASE),
+            re.compile(r"咒术回战|呪術廻戦|Jujutsu\s+Kaisen|廻廻奇譚|kaikai-kitan|Kaikai\s+Kitan", re.IGNORECASE),
+            re.compile(r"宿傩|五条悟|伏黑惠|钉崎|七海建人|漏瑚|Sukuna|Gojo|Mahito|MAPPA", re.IGNORECASE),
+            re.compile(r"満ちてゆく|藤井風|藤井风|Fujii\s+Kaze|michiteyuku", re.IGNORECASE),
+            re.compile(r"陈奕迅|Eason\s+Chan|浮夸|fukua", re.IGNORECASE),
+            re.compile(r"林子祥|George\s+Lam|敢爱敢做|dare-to-love", re.IGNORECASE),
+            re.compile(r"蔡徐坤|Cai\s+Xukun|Kun\s+Cai|\bDeadman\b", re.IGNORECASE),
+            re.compile(r"\baespa\b|\bWhiplash\b", re.IGNORECASE),
+            re.compile(r"What\s+a\s+Day|what-a-day", re.IGNORECASE),
         ]
         for ext in ("*.py", "*.md", "*.sh", "*.json"):
             for p in REPO_ROOT.rglob(ext):
@@ -226,7 +322,7 @@ class TestSkillKit(unittest.TestCase):
                 for rx in forbidden:
                     self.assertIsNone(
                         rx.search(content),
-                        f"Forbidden hardcoded/private pattern {rx.pattern!r} found in {p.relative_to(REPO_ROOT)}",
+                        f"Forbidden hardcoded/private/IP pattern {rx.pattern!r} found in {p.relative_to(REPO_ROOT)}",
                     )
 
 
